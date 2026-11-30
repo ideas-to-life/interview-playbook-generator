@@ -46,13 +46,16 @@ jobs:
         uses: ideas-to-life/setup-cas@main
 
       - name: Run Deterministic Skill Evaluations
+        env:
+          INPUT_SKILL: ${{ github.event.inputs.skill }}
+          INPUT_PROVIDER: ${{ github.event.inputs.provider }}
         run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.skill }}" ]; then
-            ARGS="$ARGS --skill ${{ github.event.inputs.skill }}"
+          ARGS=()
+          if [ -n "$INPUT_SKILL" ]; then
+            ARGS+=(--skill "$INPUT_SKILL")
           fi
-          if [ -n "${{ github.event.inputs.provider }}" ]; then
-            ARGS="$ARGS --provider ${{ github.event.inputs.provider }}"
+          if [ -n "$INPUT_PROVIDER" ]; then
+            ARGS+=(--provider "$INPUT_PROVIDER")
           fi
-          echo "[CAS][INFO] Running: cas skills eval $ARGS"
-          cas skills eval $ARGS
+          echo "[CAS][INFO] Running: cas skills eval ${ARGS[*]}"
+          cas skills eval "${ARGS[@]}"

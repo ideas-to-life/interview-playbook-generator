@@ -1,4 +1,4 @@
-# scripts/employment_validator.py
+# src/scripts/employment_validator.py
 """Deterministic validator and sanitizer for career history & credentials integrity.
 
 Enforces:
@@ -15,13 +15,15 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import List, Dict, Any, Tuple, Optional
+from typing import List, Dict, Any, Tuple
 import yaml
 
 # Ensure repo root is on sys.path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+
+from src.scripts.projection_validator import sanitize_projection_content
 
 DEFAULT_EMPLOYMENT_RECORDS_PATH = "out/okf/employment-records.yaml"
 
@@ -94,6 +96,8 @@ def load_canonical_employment_records(path: str = None) -> list[dict]:
         ]
     with open(target_path, "r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
+    if not isinstance(data, dict):
+        return []
     return data.get("employment_records", [])
 
 
@@ -138,7 +142,7 @@ def validate_employment_history(artefact_content: str, canonical_records: list[d
     # Defect patterns (known fabricated chronologies to reject strictly)
     known_fabricated_patterns = [
         (r"WPP(?:\s+Media)?.*?\b2022\s*[–\-]\s*(?:Present|202\d)", "Fabricated WPP start date (2022 instead of Dec 2025)"),
-        (r"BBC(?:\s+Studios)?.*?\b2020\s*[–\-]\s*2022\b", "Fabricated BBC Studios period (2020–2022 instead of Nov 2021–Nov 2025)"),
+        (r"BBC(?:\s+Studios)?.*?\b2020\s*[–\-]\s*2022\b", "Fabricated BBC Studios period (2020–2022 instead of Oct 2021–Nov 2025)"),
         (r"BAT\s+R&D.*?\b2016\s*[–\-]\s*2020\b", "Fabricated role split BAT R&D (2016–2020 unsupported by canonical evidence)"),
         (r"Enterprise Architect\s*&\s*AI Practice Lead", "Target title substitution 'Enterprise Architect & AI Practice Lead' unsupported by canonical evidence"),
         (r"Principal Enterprise Cloud Architect", "Target title substitution 'Principal Enterprise Cloud Architect' unsupported by canonical evidence"),
@@ -165,8 +169,12 @@ def validate_employment_history(artefact_content: str, canonical_records: list[d
         field_checks += 1
         # Check if employer is mentioned in experience section
         if employer in artefact_content:
-            # Check for date presence if section header exists
-            employer_blocks = re.findall(rf"{re.escape(employer)}.*?(?=\n###|\n##|\Z)", artefact_content, re.DOTALL)
+            # Check only structured ### employer experience blocks so prose mentions do not trigger false positives
+            employer_blocks = re.findall(
+                rf"(?:^|\n)###\s*[^\n]*{re.escape(employer)}[^\n]*.*?(?=\n###|\n##|\Z)",
+                artefact_content,
+                re.DOTALL,
+            )
             for block in employer_blocks:
                 field_checks += 2
                 if "Dec 2025" in start_date:
@@ -218,11 +226,8 @@ def validate_canonical_integrity(artefact_content: str, canonical_records: list[
     return validate_employment_history(artefact_content, canonical_records)
 
 
-from src.scripts.projection_validator import sanitize_projection_content
-
-
 def sanitize_artefact_content(artefact_content: str, canonical_records: list[dict] = None) -> Tuple[str, List[Dict[str, Any]]]:
-    """Deterministically sanitizes artefact content by delegating to scripts.projection_validator."""
+    """Deterministically sanitizes artefact content by delegating to src.scripts.projection_validator."""
     sanitized, findings = sanitize_projection_content(artefact_content)
     alerts = []
     for f in findings:

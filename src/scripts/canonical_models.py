@@ -21,7 +21,7 @@ class CareerEntry:
     start_date: str
     end_date: Optional[str] = None
     status: str = "former"  # 'current' | 'former'
-    location: str = "London, UK"
+    location: str = ""
     engagement_type: str = "direct_employment"  # 'direct_employment' | 'consultancy' | 'independent_advisory'
     client: Optional[str] = None
     approved_aliases: List[str] = field(default_factory=list)

@@ -12,12 +12,27 @@ This change follows **Path A (Governed Reuse)** using ratified patterns from `.c
 ## Files that change
 
 - `specs/008-fix-skill-paths-and-ci-pytest/intent.md` — Accepted intent with verified `[A]` anchors.
-- `specs/008-fix-skill-paths-and-ci-pytest/spec.md` — Functional requirements `FR-001` through `FR-003`.
+- `specs/008-fix-skill-paths-and-ci-pytest/spec.md` — Functional requirements `FR-001` through `FR-006`.
 - `specs/008-fix-skill-paths-and-ci-pytest/plan.md` — This implementation plan.
 - `.github/workflows/test.yml` — New CI workflow running hermetic `pytest` suite and Draw.io XML validation.
+- `.github/workflows/architecture-diagrams.yml` — Remove PR `contents: write`, bind refs via `env:`, remove unused `pytest` install.
+- `.github/workflows/cas-skill-evals.yml` — Bind `workflow_dispatch` inputs via `env:` and quoted bash array.
+- `config/aspire-dashboard.sh` — Bind Docker ports explicitly to `127.0.0.1:`.
+- `.envrc` — Fix `DEBUG=1ca` typo, remove `/Users/avfranco/` hardcoded path, align `LANGSMITH_PROJECT`.
+- `config/config.example.yaml` — Replace personal contact details with neutral placeholders.
 - `src/skills/projection-validator/SKILL.md` — Update stale `scripts/` paths to `src/scripts/`.
+- `src/skills/projection-validator/employment_validator.py` — Remove unused obsolete duplicate.
+- `src/skills/projection-validator/__init__.py` — Remove unused stub module.
 - `src/skills/portfolio-ingestor/SKILL.md` — Update stale `scripts/` paths to `src/scripts/`.
 - `src/skills/architecture-diagram-generator/SKILL.md` — Update stale `scripts/` and `skills/` paths to `src/scripts/` and `src/skills/`.
+- `src/scripts/canonical_validator.py` — Scope chronology regexes without cross-document `DOTALL`, validate `target_slug`, support `--strict` CLI exit, drop unused imports.
+- `src/scripts/employment_validator.py` — Null-safe YAML loading, fix `Oct 2021` message, anchor employer blocks to `###` headings, move import to top.
+- `src/scripts/canonical_models.py` — Default `CareerEntry.location` to `""`.
+- `src/scripts/generate_upwork_playbook.py` — Switch `yaml.dump` to `yaml.safe_dump`.
+- `src/scripts/generate_upwork_biz_systems_playbook.py` — Switch `yaml.dump` to `yaml.safe_dump`.
+- `src/scripts/generate_upwork_fractional_ai_playbook.py` — Switch `yaml.dump` to `yaml.safe_dump`.
+- `src/scripts/generate_upwork_system_architect_adviser_playbook.py` — Switch `yaml.dump` to `yaml.safe_dump`.
+- `src/scripts/generate_upwork_ea_ai_solution_consultants_playbook.py` — Switch `yaml.dump` to `yaml.safe_dump`.
 - `AGENTS.md` — Update stale `scripts/` and `skills/` paths outside CAS-managed block.
 - `GEMINI.md` — Update stale `scripts/` and `skills/` paths outside CAS-managed block.
 - `CLAUDE.md` — Update stale `scripts/` and `skills/` paths outside CAS-managed block.
@@ -25,6 +40,9 @@ This change follows **Path A (Governed Reuse)** using ratified patterns from `.c
 - `ARCHITECTURE.md` — Update stale `scripts/` and `skills/` paths to `src/scripts/` and `src/skills/`.
 - `tests/conftest.py` — Register `local_data` pytest marker.
 - `tests/test_skill_script_paths.py` — Regression tests for skill/doc script path validity and CI `pytest` workflow presence.
+- `tests/test_canonical_validator.py` — Add cross-section `DOTALL`, slug traversal, and `--strict` CLI tests.
+- `tests/test_career_evidence_integrity.py` — Add empty YAML guard, `Oct 2021` message, prose mention isolation, and `CareerEntry.location` default tests.
+- `tests/test_security_and_workflows.py` — Add workflow hardening, Aspire loopback, `.envrc`, PII scrubbing, `yaml.safe_dump`, and deduplication tests.
 - `tests/test_ats_vocabulary_partition.py` — Mark `local_data` for external `mind-palace` dependency.
 - `tests/test_canonical_loader.py` — Mark `local_data` on tests reading external `mind-palace`.
 - `tests/test_canonical_record_regression.py` — Mark `local_data` on tests reading external `mind-palace`.

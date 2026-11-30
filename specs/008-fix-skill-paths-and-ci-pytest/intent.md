@@ -20,6 +20,16 @@ Post–PR #9 code review identified two remaining High Priority gaps:
    - [A] .github/workflows/architecture-diagrams.yml:60 — installs `pytest` without running tests; no workflow executes the Python test suite on push or PR.
    - [A] tests/conftest.py:5 — needs a `local_data` pytest marker so CI runs all hermetic unit, contract, and regression tests without requiring private external `mind-palace` data or pre-existing local `out/` fixtures.
 
+3. **Medium Priority Security, Hygiene, and Validator Hardening**:
+   - [A] .github/workflows/architecture-diagrams.yml:3 — workflow grants `contents: write` on `pull_request` and interpolates `${{ github.head_ref }}` / `${{ github.ref_name }}` directly inside bash `run:`.
+   - [A] .github/workflows/cas-skill-evals.yml:49 — interpolates `${{ github.event.inputs.skill }}` and `${{ github.event.inputs.provider }}` unquoted directly inside bash `run:`.
+   - [A] config/aspire-dashboard.sh:28 — binds unauthenticated Aspire dashboard and OTLP ports (`18888`, `4317`, `4318`) on `0.0.0.0` instead of `127.0.0.1`.
+   - [A] .envrc:5 — contains `DEBUG=1ca` typo, hardcoded `/Users/avfranco/cas-knowledge`, and `LANGSMITH_PROJECT="ideas-to-life-cas"`.
+   - [A] src/scripts/canonical_validator.py:46 — `detect_conflicts_in_text` scoped to bounded local windows without cross-document `re.DOTALL`; `generate_conflict_audit_report` (line 192) validates `target_slug` and CLI supports `--strict` exit code handling.
+   - [A] src/scripts/employment_validator.py:31 — `load_canonical_employment_records` guards `yaml.safe_load` returning `None`; `validate_employment_history` (line 131) cites `Oct 2021–Nov 2025`, anchors employer matching to `###` headings, and places imports at module top-level; unused duplicate removed from `src/skills/projection-validator/`.
+   - [A] src/scripts/canonical_models.py:17 — `CareerEntry.location` defaults to `""` rather than hardcoded `"London, UK"`.
+   - [A] src/scripts/generate_upwork_playbook.py:26 — Upwork fixture generators use `yaml.safe_dump` instead of unsafe `yaml.dump`.
+
 ## Scope & Constraints
 
 - Strictly reuse ratified CAS patterns (`pattern-continuous-governance-loop`, `declarative-agent-command-registry`, `deterministic-mock-evaluation-harness`).

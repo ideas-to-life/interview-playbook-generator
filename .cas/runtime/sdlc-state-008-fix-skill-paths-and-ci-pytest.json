@@ -6,37 +6,37 @@
   "stage": 6,
   "stage_name": "Stage 6: 3-Pass Diff Verification",
   "start_time": 1796055532.198682,
-  "updated_at": 1796055717.390811,
+  "updated_at": 1796056650.480684,
   "gates": {
     "intent": {
       "name": "intent",
       "status": "PASSED",
-      "details": "6 [A] verified, 0 [Q] open",
-      "timestamp": 1796055702.8148239
+      "details": "14 [A] verified, 0 [Q] open",
+      "timestamp": 1796056536.768307
     },
     "route_plan": {
       "name": "route_plan",
       "status": "PATH_A_(GOVERNED_REUSE)",
       "details": "Path A (Governed Reuse) (APPROVED)",
-      "timestamp": 1796055705.670263
+      "timestamp": 1796056539.538934
     },
     "lint": {
       "name": "lint",
       "status": "PASSED",
       "details": "0 violations",
-      "timestamp": 1796055717.389757
+      "timestamp": 1796056650.4376829
     },
     "verify_diff": {
       "name": "verify_diff",
       "status": "PASSED",
       "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0",
-      "timestamp": 1796055711.4646149
+      "timestamp": 1796056647.547006
     },
     "review_pr": {
       "name": "review_pr",
       "status": "PASSED",
       "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0",
-      "timestamp": 1796055714.3707929
+      "timestamp": 1796056650.479913
     }
   },
   "checklist": {
@@ -48,64 +48,124 @@
   },
   "events": [
     {
-      "timestamp": 1796055532.199904,
-      "gate": "intent",
-      "status": "PASSED",
-      "details": "6 [A] verified, 0 [Q] open"
-    },
-    {
-      "timestamp": 1796055534.9741461,
-      "gate": "route_plan",
-      "status": "PATH_A_(GOVERNED_REUSE)",
-      "details": "Path A (Governed Reuse) (APPROVED)"
-    },
-    {
-      "timestamp": 1796055702.8148239,
-      "gate": "intent",
-      "status": "PASSED",
-      "details": "6 [A] verified, 0 [Q] open"
-    },
-    {
-      "timestamp": 1796055705.670263,
-      "gate": "route_plan",
-      "status": "PATH_A_(GOVERNED_REUSE)",
-      "details": "Path A (Governed Reuse) (APPROVED)"
-    },
-    {
-      "timestamp": 1796055708.364919,
+      "timestamp": 1796056497.1185348,
       "gate": "lint",
       "status": "PASSED",
       "details": "0 violations"
     },
     {
-      "timestamp": 1796055711.4171898,
+      "timestamp": 1796056497.208286,
       "gate": "lint",
       "status": "PASSED",
       "details": "0 violations"
     },
     {
-      "timestamp": 1796055711.4646149,
+      "timestamp": 1796056499.541346,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056499.6428711,
       "gate": "verify_diff",
       "status": "PASSED",
       "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
     },
     {
-      "timestamp": 1796055714.3290691,
+      "timestamp": 1796056504.337538,
       "gate": "lint",
       "status": "PASSED",
       "details": "0 violations"
     },
     {
-      "timestamp": 1796055714.3707929,
+      "timestamp": 1796056504.383685,
       "gate": "review_pr",
       "status": "PASSED",
       "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
     },
     {
-      "timestamp": 1796055717.389757,
+      "timestamp": 1796056507.847668,
       "gate": "lint",
       "status": "PASSED",
       "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056507.890537,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056508.197022,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056530.710002,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056530.7528598,
+      "gate": "verify_diff",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1796056533.815655,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056536.768307,
+      "gate": "intent",
+      "status": "PASSED",
+      "details": "14 [A] verified, 0 [Q] open"
+    },
+    {
+      "timestamp": 1796056539.538934,
+      "gate": "route_plan",
+      "status": "PATH_A_(GOVERNED_REUSE)",
+      "details": "Path A (Governed Reuse) (APPROVED)"
+    },
+    {
+      "timestamp": 1796056543.262642,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056543.322828,
+      "gate": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1796056647.4988039,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056647.547006,
+      "gate": "verify_diff",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1796056650.4376829,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1796056650.479913,
+      "gate": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
     }
   ]
 }

@@ -6,6 +6,8 @@ conforming to specs/005-canonical-record-integration/contracts/canonical-conflic
 """
 
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import yaml
 import pytest
@@ -60,3 +62,82 @@ def test_generate_conflict_audit_report_writes_conforming_yaml(tmp_path):
     with open(out_report, "r", encoding="utf-8") as f:
         loaded = yaml.safe_load(f)
     assert loaded["total_conflicts"] == report["total_conflicts"]
+
+
+def test_detect_conflicts_does_not_false_positive_across_unrelated_sections():
+    sample_text = """
+## Executive Summary
+Advisor who delivered Agentic AI prototypes at WPP Media and Enterprise Architecture at BBC Studios after BAT.
+
+## Earlier Projects
+### Alpha Programme
+*2022 – 2024*
+
+### Beta Programme
+*2020 – 2022*
+
+### Gamma Programme
+*2016 – 2020*
+"""
+    conflicts = detect_conflicts_in_text(sample_text, source_file="resume.md")
+    date_conflicts = [c for c in conflicts if c["field_type"] == "dates"]
+    assert date_conflicts == []
+
+
+def test_detect_conflicts_still_catches_multiline_heading_dates():
+    sample_text = """
+### British American Tobacco — London, UK
+**Enterprise Architect** | *2016 – 2020*
+
+### WPP Media
+**Director**
+*2022 – Present*
+"""
+    conflicts = detect_conflicts_in_text(sample_text, source_file="resume.md")
+    claims = [c["conflicting_claim"] for c in conflicts]
+    assert any("BAT" in cl and "2016" in cl for cl in claims)
+    assert any("WPP" in cl and "2022" in cl for cl in claims)
+
+
+@pytest.mark.parametrize("bad_slug", ["../escape", "bad/slug", ".hidden", "space slug", ""])
+def test_generate_conflict_audit_report_rejects_traversal_slug(bad_slug):
+    with pytest.raises(ValueError):
+        generate_conflict_audit_report(bad_slug)
+
+
+def test_canonical_validator_cli_strict_exits_nonzero_on_conflicts(tmp_path):
+    bad_file = tmp_path / "bad.md"
+    bad_file.write_text("MSc, Federal University of Rio de Janeiro", encoding="utf-8")
+    out_file = tmp_path / "canonical-conflict-report.yaml"
+
+    non_strict = subprocess.run(
+        [
+            sys.executable,
+            "src/scripts/canonical_validator.py",
+            "--source",
+            str(bad_file),
+            "--output",
+            str(out_file),
+            "test-slug",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert non_strict.returncode == 0
+    assert out_file.exists()
+
+    strict = subprocess.run(
+        [
+            sys.executable,
+            "src/scripts/canonical_validator.py",
+            "--strict",
+            "--source",
+            str(bad_file),
+            "--output",
+            str(out_file),
+            "test-slug",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert strict.returncode == 1
