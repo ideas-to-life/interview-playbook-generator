@@ -35,7 +35,7 @@ jobs:
 
       - name: Run hermetic pytest suite
         run: |
-          pytest tests/ -v -m "not local_data" -k "not test_oracle_full_test_suite"
+          pytest tests/ -v -m "not local_data and not meta"
 
       - name: Validate Draw.io architecture XML
         run: |

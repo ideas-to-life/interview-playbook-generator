@@ -1,4 +1,4 @@
-# scripts/upwork_validator.py
+# src/scripts/upwork_validator.py
 """Deterministic validator for Upwork Proposal Projection (V3.1).
 
 Enforces:
@@ -43,8 +43,29 @@ def check_attribution_shift(claimed_contribution: str, canonical_contribution: s
 
     Operates strictly on generic contribution metadata levels.
     """
-    claimed_lvl = CONTRIBUTION_LEVELS.get(claimed_contribution.lower(), 0)
-    canonical_lvl = CONTRIBUTION_LEVELS.get(canonical_contribution.lower(), 0)
+    claimed_key = claimed_contribution.strip().lower()
+    canonical_key = canonical_contribution.strip().lower()
+    if claimed_key not in CONTRIBUTION_LEVELS or canonical_key not in CONTRIBUTION_LEVELS:
+        unknown_terms = [
+            term
+            for term, key in (
+                (claimed_contribution, claimed_key),
+                (canonical_contribution, canonical_key),
+            )
+            if key not in CONTRIBUTION_LEVELS
+        ]
+        return {
+            "type": "unknown_contribution_level",
+            "claimed_contribution": claimed_contribution,
+            "canonical_contribution": canonical_contribution,
+            "reason": (
+                f"Unrecognized contribution level(s) {unknown_terms!r} cannot be safely "
+                f"validated against CONTRIBUTION_LEVELS ({sorted(CONTRIBUTION_LEVELS)})."
+            ),
+        }
+
+    claimed_lvl = CONTRIBUTION_LEVELS[claimed_key]
+    canonical_lvl = CONTRIBUTION_LEVELS[canonical_key]
 
     if claimed_lvl > canonical_lvl:
         return {
@@ -89,7 +110,6 @@ def validate_upwork_proposal(
     screening_md: str,
     qualification_yaml_data: dict,
     work_samples_md: str = "",
-    okf_evidence: dict | None = None,
 ) -> dict:
     """Validates generated Upwork proposal, screening answers, and work samples against qualification context.
 

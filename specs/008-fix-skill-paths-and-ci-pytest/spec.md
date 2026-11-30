@@ -12,7 +12,7 @@
 - Every `src/scripts/*.py` path referenced in active skills or root documentation MUST exist on disk.
 
 ### FR-002: Hermetic CI Pytest Workflow & `local_data` Marker
-- `.github/workflows/test.yml` MUST trigger on `push` and `pull_request` to `main` and `master`, use `permissions: contents: read`, generate offline Upwork fixture artifacts via `src/scripts/generate_upwork_playbook.py` and `src/scripts/generate_upwork_biz_systems_playbook.py`, run `pytest tests/ -v -m "not local_data" -k "not test_oracle_full_test_suite"`, and verify `docs/architecture/4-layer-pipeline.drawio.xml` parses as valid XML.
+- `.github/workflows/test.yml` MUST trigger on `push` and `pull_request` to `main` and `master`, use `permissions: contents: read`, generate offline Upwork fixture artifacts via `src/scripts/generate_upwork_playbook.py` and `src/scripts/generate_upwork_biz_systems_playbook.py`, run `pytest tests/ -v -m "not local_data and not meta"`, and verify `docs/architecture/4-layer-pipeline.drawio.xml` parses as valid XML.
 - `tests/conftest.py` MUST register the `local_data` pytest marker, applied strictly to tests that require external private `mind-palace` data or local `out/enterprise-cloud-architect/` artifacts.
 - Running `.venv/bin/pytest tests/ -q` locally without exclusions MUST continue to execute and pass all tests with zero weakened assertions.
 
@@ -34,3 +34,12 @@
 - `src/scripts/canonical_models.py` MUST default `CareerEntry.location` to `""`.
 - Unused duplicate files `src/skills/projection-validator/employment_validator.py` and `src/skills/projection-validator/__init__.py` MUST be removed and local skills redeployed via `deploy_skills.py --scope local`.
 - All `src/scripts/generate_upwork_*_playbook.py` fixture scripts MUST use `yaml.safe_dump` instead of `yaml.dump`.
+
+### FR-007: Repository Hygiene & Ephemeral Runtime Exclusion
+- Orphaned clutter files (`config/config copy.yaml`, `config/target-position/bupe-group-ea.md`, `config/target-position/upwork-business-systesm-technolology-architect.md`, `cas-automation-sop-assessment.pdf`, `.specify/extensions/.cache/catalog-ebf165086500aab1.json`) MUST be removed from git and disk.
+- `.gitignore` MUST ignore `.cas/runtime/` and `.specify/extensions/.cache/`, and previously tracked files under `.cas/runtime/` and `.specify/extensions/.cache/` MUST be untracked while preserved on disk as needed.
+
+### FR-008: Script & Test Suite Hygiene
+- `src/scripts/install-cas.sh` MUST honor `FORCE` (`--force --reinstall --no-cache` only when `FORCE=true`, otherwise `--upgrade`).
+- `src/scripts/upwork_validator.py` MUST remove the unused `okf_evidence` parameter from `validate_upwork_proposal` and return an `unknown_contribution_level` violation in `check_attribution_shift` whenever either contribution verb is not in `CONTRIBUTION_LEVELS`.
+- `tests/conftest.py` MUST register `@pytest.mark.meta`, `test_oracle_full_test_suite` in `tests/test_v03_success_criteria.py` MUST carry `@pytest.mark.meta` (filtering `-m "not meta"` in its inner subprocess while preserving assertions), and `.github/workflows/test.yml` MUST use `-m "not local_data and not meta"`.

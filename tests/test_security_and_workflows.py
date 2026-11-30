@@ -1,6 +1,8 @@
 """Regression tests for CI workflow hardening, config hygiene, YAML safety, and deduplication."""
 
 import re
+import struct
+import subprocess
 from pathlib import Path
 import yaml
 
@@ -87,3 +89,66 @@ def test_no_unsafe_yaml_dump_in_scripts():
 
 def test_no_duplicate_employment_validator_under_skills():
     assert not (REPO_ROOT / "src/skills/projection-validator/employment_validator.py").exists()
+
+
+def test_orphaned_clutter_files_removed():
+    clutter = [
+        "config/config copy.yaml",
+        "config/target-position/bupe-group-ea.md",
+        "config/target-position/upwork-business-systesm-technolology-architect.md",
+        "cas-automation-sop-assessment.pdf",
+        ".specify/extensions/.cache/catalog-ebf165086500aab1.json",
+    ]
+    for rel in clutter:
+        assert not (REPO_ROOT / rel).exists(), f"Orphaned clutter file still exists: {rel}"
+
+
+def _read_git_index_paths(git_index: Path) -> list[str]:
+    """Parse paths from Git index v2/v3 without spawning xcrun-wrapped /usr/bin/git."""
+    data = git_index.read_bytes()
+    assert data[:4] == b"DIRC"
+    version, count = struct.unpack(">II", data[4:12])
+    assert version in (2, 3), f"Unsupported git index version: {version}"
+    offset = 12
+    paths = []
+    for _ in range(count):
+        entry_start = offset
+        flags = struct.unpack(">H", data[offset + 60 : offset + 62])[0]
+        offset += 62
+        if version >= 3 and (flags & 0x4000):
+            offset += 2
+        nul = data.index(b"\x00", offset)
+        paths.append(data[offset:nul].decode("utf-8", errors="replace"))
+        # Entries are NUL-padded to an 8-byte boundary from entry_start
+        entry_len = (nul - entry_start) + 1
+        pad = (8 - (entry_len % 8)) % 8
+        offset = nul + 1 + pad
+    return paths
+
+
+def test_ephemeral_runtime_and_cache_gitignored():
+    gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert ".cas/runtime/" in gitignore
+    assert ".specify/extensions/.cache/" in gitignore
+
+    tracked_paths = _read_git_index_paths(REPO_ROOT / ".git" / "index")
+    runtime_tracked = [p for p in tracked_paths if p.startswith(".cas/runtime/")]
+    cache_tracked = [p for p in tracked_paths if p.startswith(".specify/extensions/.cache/")]
+    assert runtime_tracked == [], f"Ephemeral .cas/runtime files still tracked: {runtime_tracked}"
+    assert cache_tracked == [], f"Ephemeral .specify/extensions/.cache files still tracked: {cache_tracked}"
+
+
+def test_install_cas_script_uses_force_flag_and_valid_syntax():
+    script_path = REPO_ROOT / "src/scripts/install-cas.sh"
+    content = script_path.read_text(encoding="utf-8")
+    assert '"$FORCE"' in content
+    syntax = subprocess.run(["bash", "-n", str(script_path)], capture_output=True, text=True)
+    assert syntax.returncode == 0, syntax.stderr
+
+
+def test_oracle_meta_test_marked_and_ci_excludes_meta():
+    oracle_src = (REPO_ROOT / "tests/test_v03_success_criteria.py").read_text(encoding="utf-8")
+    assert "@pytest.mark.meta" in oracle_src
+
+    wf = (REPO_ROOT / ".github/workflows/test.yml").read_text(encoding="utf-8")
+    assert "not local_data and not meta" in wf

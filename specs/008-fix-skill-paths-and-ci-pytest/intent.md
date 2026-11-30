@@ -30,6 +30,12 @@ Post–PR #9 code review identified two remaining High Priority gaps:
    - [A] src/scripts/canonical_models.py:17 — `CareerEntry.location` defaults to `""` rather than hardcoded `"London, UK"`.
    - [A] src/scripts/generate_upwork_playbook.py:26 — Upwork fixture generators use `yaml.safe_dump` instead of unsafe `yaml.dump`.
 
+4. **Low Priority Repository Hygiene & Minor Code Cleanup**:
+   - [A] .gitignore:1 — does not ignore ephemeral `.cas/runtime/` state files or `.specify/extensions/.cache/`, while orphaned clutter files (`config/config copy.yaml`, `config/target-position/bupe-group-ea.md`, `config/target-position/upwork-business-systesm-technolology-architect.md`, `cas-automation-sop-assessment.pdf`, `.specify/extensions/.cache/catalog-ebf165086500aab1.json`) remain tracked.
+   - [A] src/scripts/install-cas.sh:9 — `FORCE=false` flag is parsed from `--force` but never referenced during `uv tool install`.
+   - [A] src/scripts/upwork_validator.py:41 — `check_attribution_shift` silently falls back to `0` on unrecognized contribution verbs; `validate_upwork_proposal` (line 87) has an unused `okf_evidence` parameter.
+   - [A] tests/test_v03_success_criteria.py:74 — `test_oracle_full_test_suite` marked with `@pytest.mark.meta` so default/CI runs avoid nested full-suite subprocess execution.
+
 ## Scope & Constraints
 
 - Strictly reuse ratified CAS patterns (`pattern-continuous-governance-loop`, `declarative-agent-command-registry`, `deterministic-mock-evaluation-harness`).

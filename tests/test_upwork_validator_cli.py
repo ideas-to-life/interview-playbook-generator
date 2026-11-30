@@ -1,11 +1,12 @@
 """CLI and validation completeness tests for scripts/upwork_validator.py."""
 
+import inspect
 import subprocess
 import sys
 from pathlib import Path
 import yaml
 
-from src.scripts.upwork_validator import validate_upwork_proposal
+from src.scripts.upwork_validator import check_attribution_shift, validate_upwork_proposal
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -124,3 +125,18 @@ def test_upwork_validator_handles_malformed_qualification_yaml(tmp_path):
     res = validate_upwork_directory(target_dir)
     assert res["status"] == "FAIL"
     assert any(v["type"] == "invalid_qualification_yaml" for v in res["violations"])
+
+
+def test_check_attribution_shift_flags_unknown_contribution_level():
+    err_claimed = check_attribution_shift("spearheaded", "architected")
+    assert err_claimed is not None
+    assert err_claimed["type"] == "unknown_contribution_level"
+
+    err_canonical = check_attribution_shift("advised", "unknown_verb")
+    assert err_canonical is not None
+    assert err_canonical["type"] == "unknown_contribution_level"
+
+
+def test_validate_upwork_proposal_has_no_unused_okf_evidence_param():
+    sig = inspect.signature(validate_upwork_proposal)
+    assert "okf_evidence" not in sig.parameters

@@ -10,3 +10,7 @@ def pytest_configure(config):
         "markers",
         "local_data: tests requiring external mind-palace canonical record or pre-existing local out/ artifacts",
     )
+    config.addinivalue_line(
+        "markers",
+        "meta: meta-tests that invoke pytest recursively",
+    )

@@ -12,9 +12,16 @@ This change follows **Path A (Governed Reuse)** using ratified patterns from `.c
 ## Files that change
 
 - `specs/008-fix-skill-paths-and-ci-pytest/intent.md` — Accepted intent with verified `[A]` anchors.
-- `specs/008-fix-skill-paths-and-ci-pytest/spec.md` — Functional requirements `FR-001` through `FR-006`.
+- `specs/008-fix-skill-paths-and-ci-pytest/spec.md` — Functional requirements `FR-001` through `FR-008`.
 - `specs/008-fix-skill-paths-and-ci-pytest/plan.md` — This implementation plan.
-- `.github/workflows/test.yml` — New CI workflow running hermetic `pytest` suite and Draw.io XML validation.
+- `.gitignore` — Ignore ephemeral `.cas/runtime/` and `.specify/extensions/.cache/` directories.
+- `config/config copy.yaml` — Delete orphaned config duplicate.
+- `config/target-position/bupe-group-ea.md` — Delete 0-byte empty target-position file.
+- `config/target-position/upwork-business-systesm-technolology-architect.md` — Delete typo duplicate of `upwork-business-systems-technology-architecture-consultant.md`.
+- `cas-automation-sop-assessment.pdf` — Delete stray root PDF artifact.
+- `.specify/extensions/.cache/catalog-ebf165086500aab1.json` — Delete tracked Spec Kit extension cache file.
+- `.cas/runtime/` — Untrack ephemeral CAS runtime JSON files (preserved on disk).
+- `.github/workflows/test.yml` — New CI workflow running hermetic `pytest` (`-m "not local_data and not meta"`) and Draw.io XML validation.
 - `.github/workflows/architecture-diagrams.yml` — Remove PR `contents: write`, bind refs via `env:`, remove unused `pytest` install.
 - `.github/workflows/cas-skill-evals.yml` — Bind `workflow_dispatch` inputs via `env:` and quoted bash array.
 - `config/aspire-dashboard.sh` — Bind Docker ports explicitly to `127.0.0.1:`.
@@ -38,11 +45,15 @@ This change follows **Path A (Governed Reuse)** using ratified patterns from `.c
 - `CLAUDE.md` — Update stale `scripts/` and `skills/` paths outside CAS-managed block.
 - `RUNBOOK.md` — Update stale `scripts/` paths to `src/scripts/`.
 - `ARCHITECTURE.md` — Update stale `scripts/` and `skills/` paths to `src/scripts/` and `src/skills/`.
-- `tests/conftest.py` — Register `local_data` pytest marker.
+- `tests/conftest.py` — Register `local_data` and `meta` pytest markers.
 - `tests/test_skill_script_paths.py` — Regression tests for skill/doc script path validity and CI `pytest` workflow presence.
 - `tests/test_canonical_validator.py` — Add cross-section `DOTALL`, slug traversal, and `--strict` CLI tests.
 - `tests/test_career_evidence_integrity.py` — Add empty YAML guard, `Oct 2021` message, prose mention isolation, and `CareerEntry.location` default tests.
-- `tests/test_security_and_workflows.py` — Add workflow hardening, Aspire loopback, `.envrc`, PII scrubbing, `yaml.safe_dump`, and deduplication tests.
+- `tests/test_security_and_workflows.py` — Add workflow hardening, Aspire loopback, `.envrc`, PII scrubbing, `yaml.safe_dump`, deduplication, clutter/gitignore, `install-cas.sh`, and `meta` marker tests.
+- `tests/test_upwork_validator_cli.py` — Add tests for unrecognized contribution level rejection and `validate_upwork_proposal` signature cleanup.
+- `tests/test_v03_success_criteria.py` — Mark `test_oracle_full_test_suite` with `@pytest.mark.meta` and run `-m "not meta"` in nested subprocess.
+- `src/scripts/install-cas.sh` — Honor `FORCE` flag during `uv tool install`.
+- `src/scripts/upwork_validator.py` — Remove unused `okf_evidence` param and reject unknown contribution verbs in `check_attribution_shift`.
 - `tests/test_ats_vocabulary_partition.py` — Mark `local_data` for external `mind-palace` dependency.
 - `tests/test_canonical_loader.py` — Mark `local_data` on tests reading external `mind-palace`.
 - `tests/test_canonical_record_regression.py` — Mark `local_data` on tests reading external `mind-palace`.
@@ -72,7 +83,7 @@ This change follows **Path A (Governed Reuse)** using ratified patterns from `.c
 
 ```bash
 .venv/bin/pytest tests/ -q
-.venv/bin/pytest tests/ -q -m "not local_data" -k "not test_oracle_full_test_suite"
+.venv/bin/pytest tests/ -q -m "not local_data and not meta"
 cas governance verify-intent --target-dir .
 cas governance route-plan --target-dir .
 cas governance lint --target-dir .
