@@ -43,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # Phase 6 / T028: Scenarios 1–3
 # ==============================================================================
 
+@pytest.mark.local_data
 def test_scenario_1_complete_canonical_selection_loading():
     """Scenario 1: 100% of canonical facts (including facts beyond line 50) are loaded."""
     with tempfile.TemporaryDirectory() as tmp_dir:
@@ -123,6 +124,7 @@ def test_scenario_4_language_inflation_rejected():
     assert any("spanish" in f.reason.lower() for f in lang_findings)
 
 
+@pytest.mark.local_data
 def test_scenario_5_target_jd_platform_leakage_prevented():
     """Scenario 5: Target JD enterprise platforms are partitioned into required_job_vocabulary."""
     target_jd_terms = [
@@ -171,6 +173,7 @@ def test_scenario_6_previous_projection_contamination_blocked():
 # Phase 6 / T030: Scenarios 7–10
 # ==============================================================================
 
+@pytest.mark.local_data
 def test_scenario_7_opportunity_runtime_isolation():
     """Scenario 7: Corrupted files in prior target opportunity directory do not pollute new opportunity."""
     with tempfile.TemporaryDirectory() as tmp_dir:
@@ -222,6 +225,7 @@ def test_scenario_9_transferable_framing_permitted():
     assert len(tech_findings) == 0
 
 
+@pytest.mark.local_data
 def test_scenario_10_canonical_precedence_and_immutability():
     """Scenario 10: Canonical career record is strictly read-only and unconditionally supersedes secondary inputs."""
     record = load_canonical_career_record()

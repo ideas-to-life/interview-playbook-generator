@@ -93,7 +93,7 @@ The AI agent will sequentially execute the 5-layer pipeline:
 If you wish to generate or test offline fixture packages without running live LLM inference:
 
 ```bash
-python3 scripts/generate_upwork_biz_systems_playbook.py
+./.venv/bin/python3 src/scripts/generate_upwork_biz_systems_playbook.py
 ```
 This script creates all runtime YAMLs and presentation views under `out/upwork-business-systems-technology-architecture-consultant/`.
 
@@ -160,13 +160,13 @@ pytest tests/ -v
 ### Validate Upwork Proposals
 To independently inspect generated client-facing proposal copy for zero internal tags (`[evidence]`, `[^source-id]`), non-fabrication, screening answer isolation, and metric integrity:
 ```bash
-python3 scripts/upwork_validator.py
+./.venv/bin/python3 src/scripts/upwork_validator.py
 ```
 
 ### Deterministic Factual Projection Validation & Remediation
 To deterministically validate generated projection views against canonical records, automatically sanitize repairable facts (dates, titles, degrees), and enforce hard failure on unevidenced credentials/platforms:
 ```bash
-python3 scripts/projection_validator.py <target-slug>
+./.venv/bin/python3 src/scripts/projection_validator.py <target-slug>
 ```
 
 ---
@@ -177,7 +177,7 @@ python3 scripts/projection_validator.py <target-slug>
 | :--- | :--- | :--- |
 | **Pipeline stops with missing config error** | `config/config.yaml` missing or `target_opportunity.source` empty. | Copy `config/config.example.yaml` to `config/config.yaml` and set valid paths. |
 | **Pytest failure on golden diffs** | Skill output format modified without updating tests. | Run `pytest -v` to identify diff, then regenerate golden fixture under `tests/golden/<skill>/` if intentional. |
-| **Internal tags visible in proposal output** | Skill generated raw OKF tags in client-facing view. | Run `python3 scripts/upwork_validator.py`. Ensure client-facing projections filter out `[evidence]` tags. |
+| **Internal tags visible in proposal output** | Skill generated raw OKF tags in client-facing view. | Run `./.venv/bin/python3 src/scripts/upwork_validator.py`. Ensure client-facing projections filter out `[evidence]` tags. |
 | **Unforced human decision state** | Machine qualification does not finalize submission. | Intended behavior. Human user selects `user_decision_state: APPLY` in `upwork-qualification.yaml`. |
 
 ---

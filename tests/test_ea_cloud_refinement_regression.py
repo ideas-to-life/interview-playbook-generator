@@ -5,6 +5,7 @@ import yaml
 import pytest
 
 
+@pytest.mark.local_data
 def test_ea_cloud_canonical_identity_protection():
     """Verify Candidate Archetype is distinct from Target Role Archetype and preserved."""
     archetype_file = "out/enterprise-cloud-architect/runtime/archetype-analysis.yaml"
@@ -23,6 +24,7 @@ def test_ea_cloud_canonical_identity_protection():
     assert primary_target == "enterprise_architect"
 
 
+@pytest.mark.local_data
 def test_ea_cloud_5tier_capability_classification_constraints():
     """Verify 5-tier capability classification rules in projection strategy."""
     strategy_file = "out/enterprise-cloud-architect/runtime/projection-strategy.yaml"
@@ -40,6 +42,7 @@ def test_ea_cloud_5tier_capability_classification_constraints():
     assert azure_constraint["maximum_alignment"] in ["Moderate", "Adjacent"]
 
 
+@pytest.mark.local_data
 def test_ea_cloud_duration_and_leadership_integrity():
     """Verify duration and leadership claims are constrained in prohibit_claims."""
     strategy_file = "out/enterprise-cloud-architect/runtime/projection-strategy.yaml"
@@ -52,6 +55,7 @@ def test_ea_cloud_duration_and_leadership_integrity():
     assert any("Decade" in claim or "15+" in claim or "exclusive" in claim or "Azure native" in claim for claim in prohibited)
 
 
+@pytest.mark.local_data
 def test_ea_cloud_headline_generation_priority():
     """Verify headline generation rules prioritize canonical identity over target title overload."""
     strategy_file = "out/enterprise-cloud-architect/runtime/projection-strategy.yaml"

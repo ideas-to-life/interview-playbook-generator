@@ -13,6 +13,8 @@ import yaml
 
 from src.scripts.canonical_selector import select_canonical_facts
 
+pytestmark = pytest.mark.local_data
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 

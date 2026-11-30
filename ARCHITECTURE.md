@@ -13,7 +13,7 @@ The Career Projection Platform turns raw candidate portfolio material (CV, Linke
 4. Multiple tailored **Executive Communication Projections** (Resumes, Cover Letters, LinkedIn Profiles, Briefings, Upwork Proposals, Playbooks) in `out/<target-slug>/`.
 5. Rigorous **Validation & Sanitization Reports** evaluating factual integrity, evidence boundaries, and brand consistency.
 
-There is no LLM runtime codebase to execute; the AI agent itself acts as the runtime following skill definitions in `skills/<name>/SKILL.md`, supplemented by deterministic Python scripts in `scripts/`.
+There is no LLM runtime codebase to execute; the AI agent itself acts as the runtime following skill definitions in `src/skills/<name>/SKILL.md` (deployed locally to `.agents/skills/`), supplemented by deterministic Python scripts in `src/scripts/`.
 
 ---
 
@@ -23,7 +23,7 @@ There is no LLM runtime codebase to execute; the AI agent itself acts as the run
 |---|---|---|---|
 | **Canonical** | `career-record.yaml` | YAML file | Supreme source of truth for all professional facts (employment, formal titles, dates, education, certifications). |
 | **Canonical** | `canonical_loader.py` | Python script | Fast-fail (<1s) read-only parser and validator for `career-record.yaml`. |
-| **Knowledge** | `portfolio-ingestor` | Skill + `scripts/ingest_portfolio.py` | Ingests portfolio files into `out/okf/sources/`, strictly excluding `quarantine/`. Populates `out/okf/employment-records.yaml`. |
+| **Knowledge** | `portfolio-ingestor` | Skill + `src/scripts/ingest_portfolio.py` | Ingests portfolio files into `out/okf/sources/`, strictly excluding `quarantine/`. Populates `out/okf/employment-records.yaml`. |
 | **Knowledge** | `portfolio-analyzer` | Skill | Builds top-level coverage map and domain breakdown in `out/okf/portfolio.md`. |
 | **Knowledge** | `achievement-extractor` | Skill | Extracts evidence-grounded achievement nodes in `out/okf/achievements/`. |
 | **Knowledge** | `evidence-card-generator` | Skill | Converts achievements into structured STAR Evidence Cards in `out/okf/evidence/`. |
@@ -52,7 +52,7 @@ There is no LLM runtime codebase to execute; the AI agent itself acts as the run
 | **Projection**| `upwork-proposal` | Skill | Generates executive proposal, screening Q&A, work samples, and gap reports. |
 | **Projection**| `playbook-assembler` | Skill | Generates `out/<target-slug>/playbook.md` and `out/<target-slug>/interview-cheatsheet.md`. |
 | **Validation**| `canonical_validator.py` | Python script | Runs deterministic audit detecting factual discrepancies, emitting `canonical-conflict-report.yaml`. |
-| **Validation**| `projection-validator` | Skill + `scripts/employment_validator.py` | Evaluates evidence coverage, ATS density, and performs deterministic sanitization on generated projections. |
+| **Validation**| `projection-validator` | Skill + `src/scripts/projection_validator.py` / `src/scripts/employment_validator.py` | Evaluates evidence coverage, ATS density, and performs deterministic sanitization on generated projections. |
 | **Validation**| `brand-validator` | Skill | Evaluates cross-projection brand alignment & voice consistency (`brand-validation-report.yaml`). |
 | **Validation**| `archetype-fit-validator` | Skill | Validates against overpositioning relative to opportunity fit. |
 | **Evaluation**| `market-feedback-evaluator` | Skill | Generates market feedback evaluations in `evaluation/opportunities/<target-slug>-evaluation.yaml`. |
@@ -67,16 +67,19 @@ interview-playbook-generator/
 │   ├── config.yaml                     # Active pipeline configuration
 │   ├── config.example.yaml             # Template configuration
 │   └── target-position/                # Opportunity specifications (JDs, recruiter notes)
-├── skills/                             # Agent skill definitions (SKILL.md per skill)
-├── scripts/                            # Authoritative deterministic runtime scripts
-│   ├── canonical_models.py             # Data models for Canonical Career Record
-│   ├── canonical_loader.py             # Read-only loader with <1s fast-fail
-│   ├── canonical_selector.py           # Activity A factual selection engine
-│   ├── canonical_validator.py          # Conflict audit report generator
-│   ├── employment_validator.py         # Deterministic validator & in-place sanitizer
-│   ├── ingest_portfolio.py             # Ingestion engine (quarantine-excluding)
-│   ├── upwork_validator.py             # Upwork proposal contract validator
-│   └── generate_architecture_diagrams.py # Architecture visualization generator
+├── src/
+│   ├── skills/                         # Agent skill definitions (SKILL.md per skill)
+│   └── scripts/                        # Authoritative deterministic runtime scripts
+│       ├── canonical_models.py         # Data models for Canonical Career Record
+│       ├── canonical_loader.py         # Read-only loader with <1s fast-fail
+│       ├── canonical_selector.py       # Activity A factual selection engine
+│       ├── canonical_validator.py      # Conflict audit report generator
+│       ├── deploy_skills.py            # Copy-based skill deployer (.agents/skills/)
+│       ├── employment_validator.py     # Deterministic employment validator
+│       ├── projection_validator.py     # Unified projection validator & sanitizer
+│       ├── ingest_portfolio.py         # Ingestion engine (quarantine-excluding)
+│       ├── upwork_validator.py         # Upwork proposal contract validator
+│       └── generate_architecture_diagrams.py # Architecture visualization generator
 ├── tests/                              # 172 automated tests across 34 modules
 │   ├── test_canonical_loader.py
 │   ├── test_canonical_selection_contract.py
@@ -130,20 +133,20 @@ This human-curated file unconditionally supersedes:
 - AI-synthesized profiles, previous proposal drafts, and runtime inferences.
 
 ### 4.2 Schema and Models
-Parsed into Python dataclasses in [`scripts/canonical_models.py`](scripts/canonical_models.py):
+Parsed into Python dataclasses in [`src/scripts/canonical_models.py`](src/scripts/canonical_models.py):
 - `CareerEntry`: Immutable employer name, formal title, start/end dates, current status, location, engagement type (`direct_employment`, `consultancy`, `independent_advisory`), client, approved aliases, operational scope, and evidence references.
 - `EducationEntry`: Canonical institution, degree name, degree level, field of study, end year, status, and evidence references.
 - `CertificationEntry`: Name, issuing body, year, status, and evidence references.
 - `UnresolvedQuestion`: Tracked questions regarding career history (`resolved` vs `unresolved`). Unresolved items are surfaced exclusively in coaching collateral flagged `[NEEDS CONFIRMATION]`; they are excluded from external projections.
 
 ### 4.3 Loading Mechanism
-[`scripts/canonical_loader.py`](scripts/canonical_loader.py) discovers and loads the record:
+[`src/scripts/canonical_loader.py`](src/scripts/canonical_loader.py) discovers and loads the record:
 - Read-only access: Guarantees no skill or script can write to or mutate the canonical record.
 - Fast-fail (<1s): Instantly raises `CanonicalRecordError` if the record is missing or malformed, preventing ungrounded fallback on legacy data.
 
 ### 4.4 Activity A: Factual Selection Decoupling
 Factual selection is strictly decoupled from narrative projection:
-1. During runtime analysis, [`scripts/canonical_selector.py`](scripts/canonical_selector.py) extracts opportunity-relevant roles, education, and certifications.
+1. During runtime analysis, [`src/scripts/canonical_selector.py`](src/scripts/canonical_selector.py) extracts opportunity-relevant roles, education, and certifications.
 2. It freezes them into `out/<target-slug>/runtime/canonical-selection.yaml` conforming to the JSON schema in `specs/005-canonical-record-integration/contracts/canonical-selection-contract.yaml`.
 3. Downstream projection skills consume these immutable selected facts and are prohibited from altering dates, titles, or credentials.
 
@@ -173,14 +176,14 @@ Derived execution context is strictly scoped to `out/<target-slug>/runtime/`. Th
 
 | Artefact | Producer | Inputs | Consumers | Nature | Overrides Canonical? |
 |---|---|---|---|---|---|
-| `canonical-selection.yaml` | `scripts/canonical_selector.py` | `canonical/career-record.yaml` | Projection skills | **Authoritative** (frozen factual subset) | No (Derived directly from it) |
+| `canonical-selection.yaml` | `src/scripts/canonical_selector.py` | `canonical/career-record.yaml` | Projection skills | **Authoritative** (frozen factual subset) | No (Derived directly from it) |
 | `opportunity-analysis.yaml` | `opportunity-analyzer` | `config.yaml`, Target JD, `okf/capabilities/` | Classifiers, Evaluators, Projections | **Analytical / Strategic** (target requirements & coverage) | No |
 | `archetype-analysis.yaml` | `archetype-classifier` | `opportunity-analysis.yaml` | `archetype-fit-evaluator`, `projection-strategy` | **Analytical** (role classification) | No |
 | `gap-analysis.yaml` | `gap-classifier` | `opportunity-analysis.yaml`, `okf/capabilities/` | Evaluator, Strategy, Coaching | **Analytical** (capability gap sizing) | No |
 | `opportunity-fit-report.yaml`| `archetype-fit-evaluator` | Archetype, Gap, & Opportunity YAMLs | `projection-strategy`, `knowledge-gaps` | **Analytical** (fit score & qualification) | No |
 | `projection-strategy.yaml` | `projection-strategy-generator`| Opportunity Fit & Gap YAMLs | Projection skills | **Strategic** (framing & narrative weight) | No |
-| `canonical-conflict-report.yaml` | `scripts/canonical_validator.py` | Generated projections, `career-record.yaml` | Validation gate, pipeline audit | **Governance** (conflict audit) | Enforces canonical |
-| `projection-validation-report.yaml`| `scripts/employment_validator.py`| Generated projections, canonical records | Validation gate, pipeline audit | **Governance** (coverage & sanitization) | Enforces canonical |
+| `canonical-conflict-report.yaml` | `src/scripts/canonical_validator.py` | Generated projections, `career-record.yaml` | Validation gate, pipeline audit | **Governance** (conflict audit) | Enforces canonical |
+| `projection-validation-report.yaml`| `src/scripts/projection_validator.py` / `src/scripts/employment_validator.py`| Generated projections, canonical records | Validation gate, pipeline audit | **Governance** (coverage & sanitization) | Enforces canonical |
 | `brand-validation-report.yaml` | `brand-validator` | Generated projections, `ExecutiveIdentity` | Validation gate, pipeline audit | **Governance** (tone & positioning) | No |
 
 ---
@@ -214,7 +217,7 @@ Projections represent tailored, presentation-ready communication artefacts in `o
 
 The platform employs a deterministic dual-validation and sanitization mechanism:
 
-### 8.1 Canonical Conflict Audit (`scripts/canonical_validator.py`)
+### 8.1 Canonical Conflict Audit (`src/scripts/canonical_validator.py`)
 Scans generated projection text against hardcoded canonical facts, detecting:
 - **Degree / Institution Inflation**: MSc claims or unverified institutions (e.g. UFRJ / Federal University of Rio de Janeiro) overridden to BSc Computer Science, Universidade de Mogi das Cruzes.
 - **Formal Title Inflation**: Inflated titles (e.g. BBC Head of Enterprise Architecture) overridden to canonical formal title (`Lead Enterprise Architect - Technology Transformation Group`).
@@ -222,7 +225,7 @@ Scans generated projection text against hardcoded canonical facts, detecting:
 - **Employer Relationship Conflation**: Merged employment periods or direct employer confusion (e.g. Compugraf and Souza Cruz treated as simultaneous direct employers) overridden to consultancy relationship.
 - **Claim Strength Inflation**: Unsupported enhancements (e.g. "established and led EA governance" when evidence only supports "supported and contributed to") overridden.
 
-### 8.2 Employment Validator & Automated Sanitization (`scripts/employment_validator.py`)
+### 8.2 Employment Validator & Automated Sanitization (`src/scripts/employment_validator.py`)
 Deterministic validator integrated into `projection-validator`:
 - Validates section headers in markdown against `canonical_records`.
 - **In-Place Sanitization**: If a projection contains mutated dates or inflated titles, `sanitize_artefact_content()` rewrites the offending string back to canonical truth in place and records the action in `projection-validation-report.yaml`.
@@ -236,11 +239,11 @@ The platform enforces strict physical tier boundaries:
 ```
 [ Tier 1: Canonical Source ] (mind-palace/canonical/career-record.yaml)
          │
-         ├─── (scripts/canonical_loader.py)
+         ├─── (src/scripts/canonical_loader.py)
          │         │
-         │         ├─── (scripts/ingest_portfolio.py) ──────────────► [ Tier 2: Knowledge Layer ] (out/okf/)
+         │         ├─── (src/scripts/ingest_portfolio.py) ──────────► [ Tier 2: Knowledge Layer ] (out/okf/)
          │         │                                                           │
-         │         └─── (scripts/canonical_selector.py - Activity A)            │
+         │         └─── (src/scripts/canonical_selector.py - Activity A)       │
          │                     │                                               │
          ▼                     ▼                                               │
 [ Tier 3: Opportunity Runtime ] (out/<target-slug>/runtime/)                   │
@@ -295,8 +298,8 @@ Recent forensic investigations (Tenth AI Lead EA and LSEG Director EA generation
 
 | Dimension | Current Implementation (v0.6) | Proposed / Future Remediation |
 |---|---|---|
-| **Canonical Source** | Read-only YAML loaded via `scripts/canonical_loader.py`. | Dedicated canonical SQLite / graph database with cryptographic checksums. |
-| **Factual Selection** | Activity A engine in `scripts/canonical_selector.py` freezing YAML. | Schema-enforced static type checking and automated candidate fact locking. |
+| **Canonical Source** | Read-only YAML loaded via `src/scripts/canonical_loader.py`. | Dedicated canonical SQLite / graph database with cryptographic checksums. |
+| **Factual Selection** | Activity A engine in `src/scripts/canonical_selector.py` freezing YAML. | Schema-enforced static type checking and automated candidate fact locking. |
 | **Validation Mechanism** | Deterministic regex matching & in-place text sanitization. | Complete AST-based markdown parsing, semantic claim-level verification, and LLM-as-judge evidence bounds. |
 | **Technology Claim Bounds**| Hard rule enforcement and manual review. | Dynamic technology dictionary checking every tool claim against `career-record.yaml`. |
 | **Cross-Opportunity Isolation** | Operational protocol and directory separation (`out/<target-slug>/`). | Hermetic runtime sandboxing preventing agents from accessing non-target output subtrees. |

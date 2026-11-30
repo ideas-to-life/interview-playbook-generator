@@ -15,6 +15,7 @@ from src.scripts.canonical_selector import select_canonical_facts
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+@pytest.mark.local_data
 def test_canonical_selection_contract_conformance(tmp_path):
     out_file = tmp_path / "out" / "test-opportunity" / "runtime" / "canonical-selection.yaml"
     selection = select_canonical_facts(
@@ -65,6 +66,7 @@ def test_canonical_selection_contract_conformance(tmp_path):
         assert unres["confirmation_flag"] == "[NEEDS CONFIRMATION]"
 
 
+@pytest.mark.local_data
 def test_complete_canonical_selection_beyond_line_50(tmp_path):
     """Scenario 1: Verify that facts beyond line 50 of canonical selection are fully available."""
     out_file = tmp_path / "out" / "tenth-ai-lead-enterprise-architect" / "runtime" / "canonical-selection.yaml"

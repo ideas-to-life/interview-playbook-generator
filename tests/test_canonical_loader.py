@@ -11,6 +11,7 @@ from src.scripts.canonical_loader import (
 )
 
 
+@pytest.mark.local_data
 def test_load_canonical_career_record_success():
     """Test loading valid canonical career record from repository configuration."""
     start = time.time()
@@ -69,6 +70,7 @@ def test_fast_fail_on_malformed_yaml():
         Path(temp_path).unlink(missing_ok=True)
 
 
+@pytest.mark.local_data
 def test_unresolved_questions_querying():
     """Test separating resolved from unresolved canonical items."""
     record = load_canonical_career_record()

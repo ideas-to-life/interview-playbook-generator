@@ -33,9 +33,9 @@ Every statement written into `okf/sources/*.md` must adhere to:
 
 ## Execution Instructions
 
-1. **Automated Ingestion Script**: Execute `python3 scripts/ingest_portfolio.py` to recursively scan `candidate.portfolio_dir` across all active subdirectories (`articles/`, `learnings/`, `architecture-philosophy/`, `experiments/`, `standard-operational-procedure/`, `portfolio/`, `resume-profile/`, `narratives/`, `about/`).
+1. **Automated Ingestion Script**: Execute `./.venv/bin/python3 src/scripts/ingest_portfolio.py` to recursively scan `candidate.portfolio_dir` across all active subdirectories (`articles/`, `learnings/`, `architecture-philosophy/`, `experiments/`, `standard-operational-procedure/`, `portfolio/`, `resume-profile/`, `narratives/`, `about/`).
    - **Quarantine Exclusion**: Any `quarantine/` directory is strictly excluded from file discovery and cannot be ingested as evidence or sources.
-2. **Canonical Career Record Loading**: Load the authoritative career record from `candidate.canonical_record` (e.g. `canonical/career-record.yaml`) using `scripts/canonical_loader.py`.
+2. **Canonical Career Record Loading**: Load the authoritative career record from `candidate.canonical_record` (e.g. `canonical/career-record.yaml`) using `src/scripts/canonical_loader.py`.
 3. **Extract Employment Records**: Write `okf/employment-records.yaml` directly from the canonical career record (`career-record.yaml`). Legacy `Positions.csv` parsing is completely deprecated and removed to prevent unverified titles or employers from entering the knowledge graph.
 4. **Create `Source` Concepts**: For each discovered non-quarantined file:
    - Extract title, author (default `human:alexandre.franco`), last_modified, and resource path.
