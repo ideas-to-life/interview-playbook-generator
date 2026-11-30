@@ -6,7 +6,7 @@ specs/005-canonical-record-integration/contracts/canonical-conflict-report-contr
 Target location: out/<target-slug>/runtime/canonical-conflict-report.yaml
 """
 
-import os
+import argparse
 import re
 import sys
 from datetime import datetime, timezone
@@ -19,8 +19,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.scripts.canonical_loader import load_canonical_career_record, CanonicalRecordError
-from src.scripts.canonical_models import CanonicalCareerRecord
+
+_SAFE_SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+
+
+def _validate_target_slug(target_slug: str) -> str:
+    """Validate that target_slug is a safe single path component."""
+    if not target_slug or not _SAFE_SLUG_RE.match(target_slug):
+        raise ValueError(
+            f"Invalid target_slug {target_slug!r}: must match ^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        )
+    return target_slug
 
 
 # Canonical truth definitions for auditing
@@ -92,7 +101,13 @@ def detect_conflicts_in_text(text: str, source_file: str = "unknown") -> List[Di
             })
 
     # 3. Chronology / Dates conflicts (Scenario 4, WPP 2022, BBC 2020-2022)
-    wpp_date_matches = re.finditer(r"WPP(?:\s+Media)?.*?\b(2022\s*[–\-]\s*(?:Present|202\d))", text, re.IGNORECASE | re.DOTALL)
+    # Bounded local window (same line or up to 2 contiguous non-blank, non-heading lines)
+    # avoids cross-section false positives from prose mentions earlier in the document.
+    wpp_date_matches = re.finditer(
+        r"WPP(?:\s+Media)?[^\n]*(?:\n(?!\s*$)(?!#{1,3}\s)[^\n]*){0,2}?\b(2022\s*[–\-]\s*(?:Present|202\d))",
+        text,
+        re.IGNORECASE,
+    )
     for m in wpp_date_matches:
         conflicts.append({
             "source_file": source_file,
@@ -103,7 +118,11 @@ def detect_conflicts_in_text(text: str, source_file: str = "unknown") -> List[Di
             "severity": "high",
         })
 
-    bbc_date_matches = re.finditer(r"BBC(?:\s+Studios)?.*?\b(2020\s*[–\-]\s*2022\b)", text, re.IGNORECASE | re.DOTALL)
+    bbc_date_matches = re.finditer(
+        r"BBC(?:\s+Studios)?[^\n]*(?:\n(?!\s*$)(?!#{1,3}\s)[^\n]*){0,2}?\b(2020\s*[–\-]\s*2022\b)",
+        text,
+        re.IGNORECASE,
+    )
     for m in bbc_date_matches:
         conflicts.append({
             "source_file": source_file,
@@ -114,7 +133,11 @@ def detect_conflicts_in_text(text: str, source_file: str = "unknown") -> List[Di
             "severity": "high",
         })
 
-    bat_split_matches = re.finditer(r"(?:BAT|British American Tobacco)(?:\s+R&D)?.*?\b(2016\s*[–\-]\s*2020\b)", text, re.IGNORECASE | re.DOTALL)
+    bat_split_matches = re.finditer(
+        r"(?:BAT|British American Tobacco)(?:\s+R&D)?[^\n]*(?:\n(?!\s*$)(?!#{1,3}\s)[^\n]*){0,2}?\b(2016\s*[–\-]\s*2020\b)",
+        text,
+        re.IGNORECASE,
+    )
     for m in bat_split_matches:
         conflicts.append({
             "source_file": source_file,
@@ -172,6 +195,7 @@ def generate_conflict_audit_report(
     output_path: Optional[str] = None
 ) -> Dict[str, Any]:
     """Generates canonical conflict report at out/<target-slug>/runtime/canonical-conflict-report.yaml."""
+    _validate_target_slug(target_slug)
     all_conflicts: List[Dict[str, Any]] = []
 
     # If source paths provided, scan them
@@ -206,7 +230,29 @@ def generate_conflict_audit_report(
     return report
 
 
-if __name__ == "__main__":
-    slug = sys.argv[1] if len(sys.argv) > 1 else "default"
-    rep = generate_conflict_audit_report(slug)
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Canonical Conflict Audit Detector")
+    parser.add_argument("target_slug", nargs="?", default="default", help="Target opportunity slug")
+    parser.add_argument("--source", dest="sources", action="append", default=None, help="Source file path to audit")
+    parser.add_argument("--output", dest="output_path", default=None, help="Explicit output report YAML path")
+    parser.add_argument("--strict", action="store_true", help="Exit with code 1 when conflicts are detected")
+    args = parser.parse_args(argv)
+
+    try:
+        rep = generate_conflict_audit_report(
+            args.target_slug,
+            source_paths=args.sources,
+            output_path=args.output_path,
+        )
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
     print(f"Audit completed: {rep['total_conflicts']} conflicts found.")
+    if args.strict and rep["total_conflicts"] > 0:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

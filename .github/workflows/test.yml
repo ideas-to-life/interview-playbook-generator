@@ -1,0 +1,42 @@
+name: Automated Test Suite
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Run Hermetic Pytest Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml pytest
+
+      - name: Generate offline Upwork fixture artifacts
+        run: |
+          python src/scripts/generate_upwork_playbook.py
+          python src/scripts/generate_upwork_biz_systems_playbook.py
+
+      - name: Run hermetic pytest suite
+        run: |
+          pytest tests/ -v -m "not local_data and not meta"
+
+      - name: Validate Draw.io architecture XML
+        run: |
+          python -c "import xml.etree.ElementTree as ET; ET.parse('docs/architecture/4-layer-pipeline.drawio.xml'); print('DRAWIO XML VALID')"

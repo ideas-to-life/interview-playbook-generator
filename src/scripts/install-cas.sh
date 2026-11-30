@@ -87,13 +87,20 @@ if [ -z "$WHEEL_URL" ]; then
   fi
 fi
 
-if ! uv tool install --force --reinstall --no-cache "$WHEEL_URL"; then
+UV_INSTALL_ARGS=(tool install)
+if [ "$FORCE" = true ]; then
+  UV_INSTALL_ARGS+=(--force --reinstall --no-cache)
+else
+  UV_INSTALL_ARGS+=(--upgrade)
+fi
+
+if ! uv "${UV_INSTALL_ARGS[@]}" "$WHEEL_URL"; then
   echo "[CAS][WARN] Direct wheel installation failed ($WHEEL_URL); attempting git source fallback..."
   INSTALL_SPEC="git+${REPO_URL}"
   if [ -n "$VERSION" ] && [ "$VERSION" != "main" ]; then
     INSTALL_SPEC="${INSTALL_SPEC}@${VERSION}"
   fi
-  uv tool install --force --reinstall --no-cache "$INSTALL_SPEC"
+  uv "${UV_INSTALL_ARGS[@]}" "$INSTALL_SPEC"
 fi
 
 # 4. PATH Verification & Guidance

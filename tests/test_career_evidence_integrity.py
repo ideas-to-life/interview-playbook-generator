@@ -119,3 +119,59 @@ def test_head_of_ea_career_evidence_integrity_regression():
     result = validate_employment_history(fabricated_run_content)
     assert result["status"] == "FAIL"
     assert len(result["violations"]) >= 3
+
+
+def test_load_canonical_employment_records_handles_empty_yaml(tmp_path):
+    """Empty YAML file returns [] rather than raising AttributeError on None."""
+    empty_yaml = tmp_path / "empty-employment.yaml"
+    empty_yaml.write_text("", encoding="utf-8")
+    assert load_canonical_employment_records(str(empty_yaml)) == []
+
+
+def test_bbc_fabricated_date_message_cites_oct_2021():
+    """Verify BBC period violation cites Oct 2021–Nov 2025 rather than Nov 2021."""
+    invalid_content = """
+### BBC Studios — London, UK
+**Lead Enterprise Architect** | *2020 – 2022*
+* Led enterprise architecture.
+"""
+    result = validate_employment_history(invalid_content)
+    assert result["status"] == "FAIL"
+    bbc_reasons = [v.get("reason", "") for v in result["violations"] if "BBC" in v.get("reason", "")]
+    assert any("Oct 2021" in r for r in bbc_reasons)
+    assert all("Nov 2021–Nov 2025" not in r for r in bbc_reasons)
+
+
+def test_prose_employer_mention_does_not_trigger_false_positive_title_violation():
+    """Verify mentioning an employer in Executive Summary prose does not capture unrelated bold lines."""
+    content = """
+## Executive Summary
+Transformed architecture at WPP Media and BBC Studios with strong governance.
+**Core Capabilities:** Governance, Agentic AI
+
+## Professional Experience
+
+### WPP Media — London, UK
+**Senior Director, System Architect – Agentic AI** | *Dec 2025 – Jul 2026*
+* Defined architecture strategy for Prototyping & Innovation Agentic AI.
+
+### BBC Studios — London, UK
+**Lead Enterprise Architect** | *Oct 2021 – Nov 2025*
+* Supported enterprise architecture governance.
+"""
+    result = validate_employment_history(content)
+    assert result["status"] == "PASS"
+    assert result["violations"] == []
+
+
+def test_career_entry_location_default_is_empty():
+    """Verify CareerEntry does not hardcode 'London, UK' as default location."""
+    from src.scripts.canonical_models import CareerEntry
+
+    entry = CareerEntry(
+        id="emp-test",
+        employer="Acme Corp",
+        formal_title="Enterprise Architect",
+        start_date="Jan 2020",
+    )
+    assert entry.location == ""

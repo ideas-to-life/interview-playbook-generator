@@ -167,6 +167,7 @@ def test_scenario_8_unsupported_enhancement_rejected():
     assert clean_result["status"] == "PASS"
 
 
+@pytest.mark.local_data
 def test_scenario_4_bat_chronology_preserved():
     """Scenario 4 — BAT Chronology.
     
@@ -191,6 +192,7 @@ def test_scenario_4_bat_chronology_preserved():
     assert any(c["field_type"] == "dates" for c in conflicts)
 
 
+@pytest.mark.local_data
 def test_scenario_5_compugraf_souza_cruz_consulting_relationship():
     """Scenario 5 — Compugraf / Souza Cruz.
     
@@ -213,6 +215,7 @@ def test_scenario_5_compugraf_souza_cruz_consulting_relationship():
     assert any(c["field_type"] == "employer_relationship" and "Compugraf" in c["conflicting_claim"] for c in conflicts)
 
 
+@pytest.mark.local_data
 def test_scenario_6_wpp_mostelli_distinct_timeline_entries():
     """Scenario 6 — WPP / Mostelli.
     
@@ -239,6 +242,7 @@ def test_scenario_6_wpp_mostelli_distinct_timeline_entries():
     assert any(c["field_type"] == "employer_relationship" and "Mostelli" in c["canonical_fact"] for c in conflicts)
 
 
+@pytest.mark.local_data
 def test_unresolved_canonical_items_safety():
     """Verify unresolved canonical items policy (FR-010).
     

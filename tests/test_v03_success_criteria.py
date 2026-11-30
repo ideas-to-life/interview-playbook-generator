@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import sys
+import pytest
 
 
 def test_pipeline_version_bumped():
@@ -69,10 +70,11 @@ def test_executive_brief_word_count_within_budget():
     assert len(words) <= 2500, f"Executive Brief exceeds 2,500-word budget (got {len(words)})"
 
 
+@pytest.mark.meta
 def test_oracle_full_test_suite():
     """Run non-meta test suite and verify no tests fail."""
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "tests/", "-q", "-k", "not test_oracle_full_test_suite"],
+        [sys.executable, "-m", "pytest", "tests/", "-q", "-m", "not meta"],
         capture_output=True, text=True
     )
     assert result.returncode == 0, f"Tests failed:\n{result.stdout}\n{result.stderr}"

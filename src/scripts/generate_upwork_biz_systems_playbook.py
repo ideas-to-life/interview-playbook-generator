@@ -22,7 +22,7 @@ def ensure_directories():
 
 def write_yaml(path: Path, data: dict):
     with open(path, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        yaml.safe_dump(data, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
 
 def write_markdown(path: Path, content: str):
     path.write_text(content.strip() + "\n", encoding="utf-8")

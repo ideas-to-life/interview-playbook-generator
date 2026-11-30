@@ -8,6 +8,8 @@ Verifies that target opportunity keywords are correctly partitioned into:
 from pathlib import Path
 import pytest
 
+pytestmark = pytest.mark.local_data
+
 from src.scripts.canonical_models import (
     ATSVocabularyPartition,
     ATSEvidencedTerm,

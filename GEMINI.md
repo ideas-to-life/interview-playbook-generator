@@ -167,12 +167,12 @@ Every Skill's input set determines its output set. Re-running a Skill overwrites
 10. **Career History Evidence Integrity Invariant**: Employer names, employment dates, job titles, status, and locations are immutable evidence. Projection may tailor presentation and accomplishment emphasis around those facts, but must never alter, infer, normalize, approximate, reconstruct, split, merge, or fabricate employment-history facts.
 11. **Canonical Career Record Precedence**: `canonical/career-record.yaml` (in `candidate.portfolio_dir`, e.g. `mind-palace/canonical/career-record.yaml`) is the supreme source of truth for all professional facts (employment history, formal titles, dates, education degrees/institutions, and certifications). It unconditionally supersedes secondary documents, derived content, AI-generated text, and LLM inference.
 12. **Quarantine Structural Exclusion**: Any document, folder, or snippet in `quarantine/` is strictly excluded from factual sourcing. It must never be ingested as evidence or cited in any projection.
-13. **Factual Selection Decoupling (Activity A vs B)**: Selection of canonical facts for an opportunity is executed during runtime analysis and frozen into `out/<target-slug>/runtime/canonical-selection.yaml` via `scripts/canonical_selector.py`. Projection skills consume these immutable selected facts and must never alter dates, titles, or credentials.
+13. **Factual Selection Decoupling (Activity A vs B)**: Selection of canonical facts for an opportunity is executed during runtime analysis and frozen into `out/<target-slug>/runtime/canonical-selection.yaml` via `src/scripts/canonical_selector.py`. Projection skills consume these immutable selected facts and must never alter dates, titles, or credentials.
 14. **Automated Sanitization**: Detected discrepancies in generated output artefacts (mutated dates, inflated titles, unverified degrees) are automatically rewritten back to canonical truth with alerts recorded in `projection-validation-report.yaml` and `canonical-conflict-report.yaml`.
 15. **Full Canonical Context Invariant (Forensic Finding A)**: Projection skills MUST load the complete `canonical-selection.yaml`, including education degrees/institutions and certifications, ensuring qualifications remain actively present in model context rather than relying on ungrounded generative recall.
 16. **Cross-Opportunity Isolation Invariant (Forensic Finding B)**: During opportunity analysis or projection generation, agents MUST NEVER read, inspect, or use prior opportunity directories under `out/<other-target-slug>/` as structural or stylistic templates. Every opportunity projection must be derived strictly from canonical knowledge (`out/okf/`), opportunity context (`opportunity-analysis.yaml`), and frozen facts (`canonical-selection.yaml`).
 17. **Target Terminology Evidence Boundary (Forensic Finding C)**: Target-position keywords (e.g., enterprise software tools like Workday, NetSuite, Coupa, Concur, or cloud CCoE frameworks) must never enter candidate skills, experience bullets, or executive summaries unless independently supported by canonical evidence in `career-record.yaml` or `out/okf/`.
-18. **Unified Deterministic Projection Validator**: `scripts/projection_validator.py` deterministically audits all generated collateral against `canonical-selection.yaml` and `career-record.yaml`. It executes two-stage remediation: Stage 1 automatically sanitizes repairable canonical facts (education dates 1988–1991, formal titles, degrees) with recorded alerts; Stage 2 halts execution with exit code 1 if un-sanitizable direct claims (unverified AWS or Sun SCEA certifications, Spanish language inflation beyond Elementary, or direct claims of unevidenced platforms like Workday, NetSuite, Coupa, Concur) remain.
+18. **Unified Deterministic Projection Validator**: `src/scripts/projection_validator.py` deterministically audits all generated collateral against `canonical-selection.yaml` and `career-record.yaml`. It executes two-stage remediation: Stage 1 automatically sanitizes repairable canonical facts (education dates 1988–1991, formal titles, degrees) with recorded alerts; Stage 2 halts execution with exit code 1 if un-sanitizable direct claims (unverified AWS or Sun SCEA certifications, Spanish language inflation beyond Elementary, or direct claims of unevidenced platforms like Workday, NetSuite, Coupa, Concur) remain.
 
 ## The 5-Tier Information Boundary
 
@@ -194,17 +194,17 @@ Tier 4: Fact-Free Synthetic Templates (Structural & Styling Guidance Only)
                           │
 Tier 5: Generated Projections & Validation Gate (Derived Collateral & Verification)
         out/<target-slug>/*.md
-        scripts/projection_validator.py ➔ out/<target-slug>/runtime/projection-validation-report.yaml
+        src/scripts/projection_validator.py ➔ out/<target-slug>/runtime/projection-validation-report.yaml
 ```
 
 ## How the pipeline runs (v0.6)
 
 ```
 CANONICAL LAYER (supreme source of professional facts)
-  career-record.yaml             (mind-palace/canonical/career-record.yaml, loaded via scripts/canonical_loader.py)
+  career-record.yaml             (mind-palace/canonical/career-record.yaml, loaded via src/scripts/canonical_loader.py)
 
 KNOWLEDGE LAYER (canonical graph; writes to out/okf/)
-  portfolio-ingestor             (Executes python3 scripts/ingest_portfolio.py; excludes quarantine/)
+  portfolio-ingestor             (Executes python3 src/scripts/ingest_portfolio.py; excludes quarantine/)
   portfolio-analyzer
   achievement-extractor
   evidence-card-generator        (Extended: 6 fields + dup detection)
@@ -218,7 +218,7 @@ KNOWLEDGE LAYER (canonical graph; writes to out/okf/)
 
 RUNTIME INTELLIGENCE LAYER (derived execution context; writes to out/<target-slug>/runtime/)
   opportunity-analyzer            (out/<target-slug>/runtime/opportunity-analysis.yaml)
-  ├── canonical-selector          (Activity A: python3 scripts/canonical_selector.py <target-slug> ➔ canonical-selection.yaml)
+  ├── canonical-selector          (Activity A: python3 src/scripts/canonical_selector.py <target-slug> ➔ canonical-selection.yaml)
   upwork-qualification            (if target_type: upwork ➔ out/<target-slug>/runtime/upwork-qualification.yaml)
   archetype-classifier            (out/<target-slug>/runtime/archetype-analysis.yaml)
   gap-classifier                  (out/<target-slug>/runtime/gap-analysis.yaml)
@@ -238,8 +238,8 @@ PROJECTION & VALIDATION LAYER (views & reports; writes to out/<target-slug>/)
   ├── executive-brief-view         (out/<target-slug>/executive-brief.md)
   ├── upwork-proposal             (if target_type: upwork ➔ out/<target-slug>/upwork-qualification-report.md, upwork-screening-answers.md, upwork-work-samples.md, upwork-evidence-gaps.md)
   └── playbook-assembler          (out/<target-slug>/playbook.md & out/<target-slug>/interview-cheatsheet.md)
-  canonical-validator             (python3 scripts/canonical_validator.py <target-slug> ➔ canonical-conflict-report.yaml)
-  projection-validator            (python3 scripts/projection_validator.py <target-slug> ➔ projection-validation-report.yaml)
+  canonical-validator             (python3 src/scripts/canonical_validator.py <target-slug> ➔ canonical-conflict-report.yaml)
+  projection-validator            (python3 src/scripts/projection_validator.py <target-slug> ➔ projection-validation-report.yaml)
   archetype-fit-validator        (out/<target-slug>/runtime/projection-validation-report.yaml overpositioning check)
   brand-validator                 (out/<target-slug>/runtime/brand-validation-report.yaml)
 
@@ -265,8 +265,8 @@ v0.6 types: `Source`, `SourceIndex`, `PortfolioAnalysis`, `Achievement`, `Eviden
 
 ### File layout
 
-- `skills/<name>/SKILL.md` — the Skill's instructions.
-- `scripts/` — deterministic loader, selector, validator, and ingestion scripts.
+- `src/skills/<name>/SKILL.md` — the Skill's instructions (deployed locally to `.agents/skills/` via `src/scripts/deploy_skills.py`).
+- `src/scripts/` — deterministic loader, selector, validator, and ingestion scripts.
 - `config/config.example.yaml` — the YAML config template.
 - `out/` — gitignored output directory.
   - `out/okf/` — canonical OKF bundle (shared across target opportunities).
@@ -276,21 +276,21 @@ v0.6 types: `Source`, `SourceIndex`, `PortfolioAnalysis`, `Achievement`, `Eviden
 
 ## Testing & Verification
 
-1. **Test Suite Execution**: 172 tests across 34 modules in `tests/` protecting canonical loading, selection contracts, career evidence integrity, claim boundary verification, and versioned success criteria:
+1. **Test Suite Execution**: 220+ tests across `tests/` protecting canonical loading, selection contracts, career evidence integrity, claim boundary verification, and versioned success criteria:
    ```bash
    pytest tests/ -v
    ```
 2. **Canonical Conflict Audit**:
    ```bash
-   python3 scripts/canonical_validator.py <target-slug>
+   ./.venv/bin/python3 src/scripts/canonical_validator.py <target-slug>
    ```
 3. **Deterministic Factual Selection**:
    ```bash
-   python3 scripts/canonical_selector.py <target-slug>
+   ./.venv/bin/python3 src/scripts/canonical_selector.py <target-slug>
    ```
 4. **Independent Proposal Validator**:
    ```bash
-   python3 scripts/upwork_validator.py
+   ./.venv/bin/python3 src/scripts/upwork_validator.py
    ```
 5. **Snapshot per Skill**: Golden fixture comparisons under `tests/golden/<skill>/`.
 6. **Lint & Attribution Pass**: Concepts verified against classification (`[evidence]`, `[inference]`, `[recommendation]`, `[assumption]`) and valid source footnote bindings.

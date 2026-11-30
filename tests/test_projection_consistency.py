@@ -11,6 +11,8 @@ import pytest
 from src.scripts.canonical_selector import select_canonical_facts
 from src.scripts.employment_validator import validate_canonical_integrity
 
+pytestmark = pytest.mark.local_data
+
 
 def test_projections_share_identical_canonical_facts(tmp_path):
     target_slug = "test-slug"

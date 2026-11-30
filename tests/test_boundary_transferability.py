@@ -5,6 +5,7 @@ import yaml
 import pytest
 
 
+@pytest.mark.local_data
 def test_projection_strategy_lead_with_boundary_restriction():
     """Verify lead_with is restricted to evidence-supported candidate capabilities and excludes unsupported target requirements."""
     strategy_file = "out/enterprise-cloud-architect/runtime/projection-strategy.yaml"
@@ -24,6 +25,7 @@ def test_projection_strategy_lead_with_boundary_restriction():
     assert not any("built ccoe from scratch" in item.lower() or "ccoe leader" in item.lower() for item in lead_with)
 
 
+@pytest.mark.local_data
 def test_projection_strategy_extended_bridge_schema():
     """Verify bridge section contains structured target_capability, candidate_evidence, relationship, rationale, and framing."""
     strategy_file = "out/enterprise-cloud-architect/runtime/projection-strategy.yaml"
@@ -66,6 +68,7 @@ def test_end_to_end_presentation_artefact_contamination_check():
         assert phrase not in summary_lower, f"Unsupported target claim detected in CV summary: '{phrase}'"
 
 
+@pytest.mark.local_data
 def test_overall_fit_remains_strong_with_transferable_ccoe_classification():
     """Verify overall opportunity fit remains Strong while CCoE establishment is classified as transferable/adjacent."""
     fit_report_file = "out/enterprise-cloud-architect/runtime/opportunity-fit-report.yaml"

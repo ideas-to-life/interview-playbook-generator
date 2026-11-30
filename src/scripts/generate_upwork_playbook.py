@@ -5,6 +5,7 @@ for the target opportunity `upwork-senior-agentic-ai-architect`.
 """
 
 import os
+import sys
 import yaml
 from pathlib import Path
 from datetime import datetime
@@ -12,6 +13,8 @@ from datetime import datetime
 TIMESTAMP = datetime.now().astimezone().isoformat()
 TARGET_SLUG = "upwork-senior-agentic-ai-architect"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 OUT_DIR = REPO_ROOT / "out" / TARGET_SLUG
 RUNTIME_DIR = OUT_DIR / "runtime"
 EVAL_DIR = REPO_ROOT / "evaluation" / "opportunities"
@@ -22,7 +25,7 @@ def ensure_directories():
 
 def write_yaml(path: Path, data: dict):
     with open(path, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        yaml.safe_dump(data, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
 
 def generate_opportunity_analysis():
     data = {

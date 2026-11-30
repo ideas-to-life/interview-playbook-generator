@@ -6,10 +6,10 @@ candidate:
   target_role: "Head of AI / Enterprise AI Architect"
   portfolio_dir: "inputs/"
   location: "London, United Kingdom"
-  phone: "+44 (0) 7304 093460"
-  email: "avfranco@hotmail.com"
-  linkedin: "https://linkedin.com/in/avfranco"
-  portfolio_url: "https://avfranco-br.github.io/portfolio/"
+  phone: "+44 (0) 7000 000000"
+  email: "candidate@example.com"
+  linkedin: "https://linkedin.com/in/example-candidate"
+  portfolio_url: "https://example.com/portfolio/"
   canonical_record: "canonical/career-record.yaml"
 
 target_opportunity:

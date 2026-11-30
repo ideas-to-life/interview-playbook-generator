@@ -25,9 +25,9 @@ if docker inspect aspire-dashboard >/dev/null 2>&1; then
 else
   echo "🚀 Creating persistent Aspire Dashboard container..."
   docker run -d \
-    -p 18888:18888 \
-    -p 4317:18889 \
-    -p 4318:18890 \
+    -p 127.0.0.1:18888:18888 \
+    -p 127.0.0.1:4317:18889 \
+    -p 127.0.0.1:4318:18890 \
     -v aspire-dashboard-data:/app/data \
     -e DOTNET_DASHBOARD_UNAUTHENTICATED_ALLOW_ANONYMOUS=true \
     -e DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true \
