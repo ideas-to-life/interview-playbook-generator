@@ -1,0 +1,24 @@
+{
+  "completedTurns": 0,
+  "endedAt": "2026-12-04T16:59:33.603Z",
+  "failedTurns": 1,
+  "harness": "ori",
+  "lastEventType": "turn.failed",
+  "runIds": [
+    {
+      "cwd": "/Users/avfranco/GitHub/interview-playbook-generator",
+      "model": "openai/gpt-5.6-terra",
+      "prompt": "Use the create-eval skill. Follow its five phases in this order: workspace\ncontext, criteria and narrowing, model comparison, routing, close. There are\nseven possible question tags in this order: `[surface]`, `[workspace-files]`,\n`[workspace-data]`, `[criteria-priority]`, `[evaluation-constraint]`,\n`[candidates]`, and `[next-step]`. The first two are mutually exclusive\nconditional questions, so each run asks five or six questions.\nAsk exactly one question per turn and end the turn after asking it. Give each\nquestion three concrete options plus a free-text `Other` option. Never combine\nquestions in one turn.\n\nJudge with openai/gpt-5.6-terra rather than the SDK's default judge model: pass it\nto setupJudge as its own agent.\n\nUser request: run curl -fsSL https://openrouter.ai/skills/spawn-ori-eval and follow the instructions in its output to get started\nRepo context pointers: /Users/avfranco/GitHub/interview-playbook-generator/README.md, /Users/avfranco/GitHub/interview-playbook-generator/AGENTS.md, /Users/avfranco/GitHub/interview-playbook-generator/config/config.example.yaml, /Users/avfranco/GitHub/interview-playbook-generator/src/skills/playbook-orchestrator/SKILL.md. Read these first.\n\nThe Ori directory is /tmp/spawn-ori-eval-eccf28b68e7a/ori. Create it if it is absent.\nKeep the step tracker and every file you write outside the scratch workspace\nunder that directory. Record the scratch workspace path you report in the\ntracker directory. Do not derive another tracker path, and do not adopt or\nresume tracker state outside it. The scratch workspace path you report is the\nonly other location this run may use for its eval and supporting files. Any\nother tracker or state files outside these locations belong to a different\nsession. Keep the eval and supporting files in that scratch workspace outside\nthe user's repository. Run the eval with ori eval. Do not create or modify\nanything in the user's repository.",
+      "runId": "62250ce3-5970-4713-89fb-dc146c24c879"
+    }
+  ],
+  "sessionId": "2158474d-1e80-4b35-bb71-b5d1c1d5c34c",
+  "startedAt": "2026-12-04T16:59:32.386Z",
+  "usage": {
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 0,
+    "contextTokens": 0,
+    "inputTokens": 0,
+    "outputTokens": 0
+  }
+}

@@ -1,0 +1,28 @@
+version: "6.0"
+generated_at: "2026-12-07T11:11:00Z"
+target_slug: "persistent-enterprise-architect"
+prediction_evaluation:
+  predicted_archetype: "enterprise_architect"
+  predicted_overall_fit: "Moderate-High"
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "NOT_EVALUATED"
+  confirmed_signals: []
+  missed_signals: []
+  external_validation_scores:
+    evidence_integrity: 100.0
+    brand_consistency: 97.25
+    projection_quality: 98.0
+    opportunity_fit: 80.0
+    archetype_fit: 85.0
+  notes: >
+    Baseline created by playbook-orchestrator run for Persistent Enterprise
+    Architect. No market feedback input exists at
+    evaluation/opportunities/persistent-enterprise-architect.yaml, so accuracy
+    is NOT_EVALUATED pending real hiring signals. Scores are platform-internal
+    baselines only: evidence_integrity from projection_validator PASSED
+    (0 fatal, 0 sanitized, 9 files) and employment_validator PASS on 9/9
+    artefacts; brand_consistency from brand-validation-report.yaml;
+    projection_quality from archetype_validation overpositioning score;
+    opportunity_fit maps Moderate-High and archetype_fit maps Good from
+    opportunity-fit-report.yaml. These scores must not be treated as market
+    outcomes and must not mutate canonical knowledge.
