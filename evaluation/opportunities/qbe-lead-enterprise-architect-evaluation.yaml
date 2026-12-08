@@ -1,0 +1,37 @@
+version: "6.0"
+generated_at: "2026-12-08T16:11:00Z"
+target_slug: "qbe-lead-enterprise-architect"
+prediction_evaluation:
+  predicted_archetype: "enterprise_architect"
+  predicted_overall_fit: "Moderate-High"
+  predicted_archetype_fit: "Stretch Fit"
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "Not yet determinable — no market feedback file exists at evaluation/opportunities/qbe-lead-enterprise-architect.yaml"
+  confirmed_signals: []
+  missed_signals: []
+  open_predictions_awaiting_feedback:
+    - prediction: "Insurance / reinsurance / underwriting domain knowledge is the decisive selection risk"
+      basis: "gap-analysis.yaml gap-1 (domain_gap, high materiality, experience_required)"
+      expected_market_signal: "recruiter or hiring manager concern about insurance/underwriting domain experience"
+    - prediction: "Absence of quantified reuse or cost-saving outcomes will be probed"
+      basis: "gap-analysis.yaml gap-2 (evidence_gap, adjacent_evidence)"
+      expected_market_signal: "request for savings figures, licence reduction or duplication metrics"
+    - prediction: "AI-heavy recency may be read as archetype drift"
+      basis: "gap-analysis.yaml gap-6 (positioning_gap)"
+      expected_market_signal: "feedback that the profile reads as AI transformation rather than enterprise architecture"
+    - prediction: "Assurance and governance capability will be judged strong"
+      basis: "opportunity-fit-report.yaml capability_fit: High"
+      expected_market_signal: "positive feedback on governance, standards and operating-model depth"
+    - prediction: "Operating-context fit will be judged strong (established team, regulated enterprise)"
+      basis: "opportunity-fit-report.yaml operating_context_fit: High"
+      expected_market_signal: "positive feedback on regulated-enterprise and cross-functional stakeholder experience"
+external_validation_scores:
+  evidence_integrity: 97.0
+  brand_consistency: 95.8
+  projection_quality: 94.0
+  opportunity_fit: 72.0
+  archetype_fit: 68.0
+notes:
+  - "Scores are platform-internal assessments, not market outcomes."
+  - "Opportunity-fit and archetype-fit scores are deliberately lower than projection quality: the artefacts are well-made, the domain gap is real."
+  - "When real feedback is captured in evaluation/opportunities/qbe-lead-enterprise-architect.yaml, re-run market-feedback-evaluator to compute prediction accuracy against the open predictions above."
