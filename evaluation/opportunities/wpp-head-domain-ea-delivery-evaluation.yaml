@@ -1,0 +1,23 @@
+version: "6.0"
+generated_at: "2026-12-09T10:29:30Z"
+target_slug: "wpp-head-domain-ea-delivery"
+prediction_evaluation:
+  predicted_archetype: "enterprise_architect"
+  predicted_overall_fit: "Moderate-High"
+  predicted_selection_recommendation: "Stretch Fit"
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "pending"
+  open_predictions:
+    - "Recruiter/panel will value direct WPP Open alignment familiarity and BBC Studios/BAT EA operating model leadership."
+    - "Strategic and tactical Domain-Driven Design / 10–30 person Event-Storming facilitation depth will be tested as a primary stretch area."
+    - "Commercial pitch sign-off for Dedicated-Cell and Build, Operate, Transfer (BOT) proposals will be probed for transferable judgement."
+    - "Cell-Based Architecture, Open Data Gateway, and InfoSum interoperability represent platform-specific learning gaps."
+    - "Recent July 2026 departure from WPP Media will require clear, proactive framing during the recruiter screen."
+  confirmed_signals: []
+  missed_signals: []
+  external_validation_scores:
+    evidence_integrity: 100.0
+    brand_consistency: 98.5
+    projection_quality: 98.0
+    opportunity_fit: 76.0
+    archetype_fit: 72.0

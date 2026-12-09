@@ -1,0 +1,80 @@
+version: "6.1"
+generated_at: "2026-12-09T18:05:00+00:00"
+target_slug: "burberry-director-ea-data-integration-agentic-ai"
+prediction_evaluation:
+  predicted_archetype: "enterprise_architect"
+  predicted_secondary_archetypes:
+    - "enterprise_ai_architect"
+    - "ai_coe_architect"
+  predicted_overall_fit: "Moderate"
+  predicted_archetype_fit: "Stretch"
+  predicted_selection_recommendation: "Stretch Fit"
+  predicted_primary_risk: "Enterprise data architecture and data modelling accountabilities, plus the named Databricks / SAP Datasphere / Alation / Bigeye stack, sit at equal weight with integration and AI and are wholly absent from canonical evidence"
+  secondary_risks:
+    - "No retail, luxury or consumer-goods sector experience; sector is transferable only."
+    - "No evidenced director-level headcount, budget or geographic span."
+    - "Agentic AI evidenced as standards, guardrails and prototypes, never production."
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "pending"
+  open_predictions:
+    - "The panel will weight design authority, governance mechanics and function building above AI tooling fluency; the BBC Studios EA operating-model story should carry the conversation."
+    - "Responsibility 3 and 4 will be probed for direct ownership of enterprise data architecture and of modelling standards. The standards-lifecycle position plus a co-authorship model with the Enterprise Data organisation is the only credible answer; borrowed vocabulary will be detected."
+    - "The named platform stack will be raised as a filtering question. Candidates with Databricks and SAP Datasphere delivery will have a structural advantage that positioning cannot close."
+    - "Luxury sector fluency, wholesale versus direct-to-consumer mechanics, franchise and concessions, and customer data sensitivity will be raised as differentiators."
+    - "Director-level scope — headcount, budget, permanent versus contingent split — will be asked directly and cannot be answered from canonical evidence."
+    - "Agentic AI production experience will be tested; prototype status must be stated before it is discovered."
+    - "The integration capability's single-person dependency will be the most winnable technical conversation, because it is a knowledge-transfer and standards problem before it is a technology problem."
+  confirmed_signals: []
+  missed_signals: []
+  external_validation_scores:
+    evidence_integrity: 100.0
+    brand_consistency: 97.0
+    projection_quality: 96.0
+    opportunity_fit: 68.0
+    archetype_fit: 74.0
+  validation_sources:
+    evidence_integrity: "runtime/projection-validation-report.yaml (projection-validator PASSED, fatal 0, sanitized 0; canonical_validator 0 conflicts; employment metadata 12/12 roles consistent across all four resume variants)"
+    brand_consistency: "runtime/brand-validation-report.yaml (voice 97.0, positioning 98.0, narrative reuse 93.0, story traceability 100.0, identity preservation PASSED)"
+    projection_quality: "ATS evidenced-term coverage 22/23 (95.7%); ten artefacts produced including the on-demand responsibilities response guide; executive brief 1,198 words; cover letter 425 words; LinkedIn headline 155 characters, About 2,133 characters"
+    opportunity_fit: "runtime/opportunity-fit-report.yaml (capability High, domain Low, tooling Low, operating context High); three critical unrecoverable gaps (data platform and modelling, sector, director scale) against a strong governance mandate"
+    archetype_fit: "runtime/archetype-analysis.yaml (primary enterprise_architect, secondary enterprise_ai_architect and ai_coe_architect, confidence high); overpositioning score 97.0"
+  score_deltas_against_prior_run:
+    reference_slug: "global-director-ea-data-integration-agentic-ai"
+    brand_consistency: -1.0
+    projection_quality: -1.0
+    opportunity_fit: -6.0
+    archetype_fit: -4.0
+    rationale: >-
+      The named opportunity is harder than the prior confidential brief: it adds a fully specified
+      enterprise data platform stack and explicit data modelling standards ownership, and it names
+      a luxury retail sector. Those additions widen the gap between canonical evidence and target
+      requirements without changing the candidate's governance strength. Projection quality and
+      brand consistency fall marginally because the honest-gap surface is larger, requiring more
+      explicit boundary language inside the artefacts.
+  unchased_evidenced_term:
+    term: "AI Centre of Excellence"
+    decision: "excluded_from_resume_ats"
+    rationale: >-
+      The term is evidenced in the canonical bundle only as a recommendation about future
+      positioning, not as an organisation the candidate has worked inside or alongside. Including
+      it in an ATS resume would imply an institutional relationship the record does not support.
+      Excluded deliberately; the residual 4.3% coverage gap is the cost of that choice.
+feedback_absence_note: >-
+  No market feedback file exists at evaluation/opportunities/burberry-director-ea-data-integration-agentic-ai.yaml.
+  Predictions remain open until a recruiter screen or panel outcome is recorded. Canonical knowledge
+  is unchanged by this run; the three critical gaps identified here should be considered as portfolio
+  improvement targets rather than projection defects.
+portfolio_improvement_targets_raised:
+  - target: "Data architecture evidence"
+    detail: >-
+      If any enterprise data architecture, ownership-boundary, lineage or data quality work exists,
+      it is not in the canonical record. An evidence card documenting it would materially change
+      the fit for roles of this shape.
+  - target: "Data modelling standards"
+    detail: >-
+      Explicit documentation of any standards authoring, review board operation or schema governance
+      would move responsibility 4 from Gap to at least Transferable.
+  - target: "Workforce transition"
+    detail: >-
+      Recruitment ownership, performance management and contingent-to-permanent transition are
+      absent from the record despite being a headline outcome in this brief.

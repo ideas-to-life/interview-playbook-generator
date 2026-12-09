@@ -1,0 +1,36 @@
+version: "6.1"
+generated_at: "2026-12-09T15:24:00+00:00"
+target_slug: "global-director-ea-data-integration-agentic-ai"
+prediction_evaluation:
+  predicted_archetype: "enterprise_architect"
+  predicted_secondary_archetypes:
+    - "enterprise_ai_architect"
+    - "ai_coe_architect"
+  predicted_overall_fit: "Moderate-High"
+  predicted_selection_recommendation: "Stretch Fit"
+  predicted_primary_risk: "Luxury sector absence combined with no enterprise data platform ownership"
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "pending"
+  open_predictions:
+    - "The panel will weight function-building and design-authority authority above AI tooling fluency; the BBC Studios EA operating-model story should carry the conversation."
+    - "The data platform mandate will be probed for direct ownership. The honest adjacent framing plus an architecture position on data products, ownership boundaries and lineage is the only credible answer."
+    - "Sector fluency in luxury, wholesale, franchise and direct-to-consumer models will be raised as a differentiator for competing candidates who already hold it."
+    - "Director-level scope — team size, budget and multi-region span — will be asked directly, and cannot be answered from canonical evidence."
+    - "Agentic AI production experience will be tested; prototype status must be stated before it is discovered."
+  confirmed_signals: []
+  missed_signals: []
+  external_validation_scores:
+    evidence_integrity: 100.0
+    brand_consistency: 98.0
+    projection_quality: 97.0
+    opportunity_fit: 74.0
+    archetype_fit: 78.0
+  validation_sources:
+    evidence_integrity: "runtime/projection-validation-report.yaml (projection-validator PASSED, canonical_validator 0 conflicts, employment metadata 12/12 roles consistent)"
+    brand_consistency: "runtime/brand-validation-report.yaml (voice 98.0, positioning 100.0, narrative reuse 92.0, story traceability 100.0)"
+    projection_quality: "ATS evidenced-term coverage 16/16 (100%), all three resume variants present, 2-page executive brief at 1,199 words, cover letter 479 words"
+    opportunity_fit: "runtime/opportunity-fit-report.yaml (capability High, domain Low, tooling Medium, operating context High)"
+    archetype_fit: "runtime/archetype-analysis.yaml (primary enterprise_architect, confidence high) against two unrecoverable gaps (sector, data platform ownership)"
+feedback_absence_note: >-
+  No market feedback file exists at evaluation/opportunities/global-director-ea-data-integration-agentic-ai.yaml.
+  Predictions remain open until a recruiter screen or panel outcome is recorded; canonical knowledge is unchanged.
