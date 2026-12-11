@@ -1,0 +1,35 @@
+version: "6.0"
+generated_at: "2026-12-11T12:07:00Z"
+target_slug: "meta-ai-applied-architect"
+prediction_evaluation:
+  predicted_archetype: "enterprise_ai_architect"
+  predicted_overall_fit: "Moderate-High"
+  predicted_archetype_fit: "Stretch"
+  actual_outcome: "not_yet_observed"
+  prediction_accuracy: "pending"
+  feedback_source: "none — no market feedback captured for this opportunity yet"
+  confirmed_signals: []
+  missed_signals: []
+  prediction_register:
+    - signal: "Vendor-side pre-sales and technical-sales lifecycle experience absent"
+      predicted_concern: true
+      expected_manifestation: "Recruiter or hiring manager questions on customer-facing and technical-win experience"
+    - signal: "Named hyperscale cloud platform depth absent"
+      predicted_concern: true
+      expected_manifestation: "Technical screen probing AWS/GCP/Azure architecture specifics"
+    - signal: "Production retrieval-augmented generation and vector store experience absent"
+      predicted_concern: true
+      expected_manifestation: "System design question on RAG design and evaluation"
+    - signal: "Named agent framework (LangChain/LangGraph) experience absent"
+      predicted_concern: true
+      expected_manifestation: "Tooling question on agent framework choice"
+    - signal: "Named security and compliance certification frameworks not owned"
+      predicted_concern: true
+      expected_manifestation: "Security review scenario referencing SOC 2, ISO 27001, GDPR, FedRAMP or HIPAA"
+    - signal: "Strong agentic architecture, evaluation and observability evidence"
+      predicted_concern: false
+      expected_manifestation: "Positive differentiation against other architecture applicants"
+  next_review_trigger: "Capture recruiter or interview feedback in evaluation/opportunities/meta-ai-applied-architect.yaml, then re-run market-feedback-evaluator"
+notes:
+  - "This file records the prediction baseline only; no market feedback has been observed and nothing has been inferred about hiring outcome."
+  - "Market feedback is evaluation evidence and must not modify canonical career knowledge."
