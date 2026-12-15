@@ -3,7 +3,7 @@ pipeline_version: "0.5"
 
 candidate:
   name: "Alexandre Franco"
-  target_role: "Applied AI Architect — Enterprise AI Platform"
+  target_role: "Enterprise AI Architect"
   portfolio_dir: "/Users/avfranco/GitHub/mind-palace/"
   location: "London, United Kingdom"
   phone: "+44 (0) 7304 093460"
@@ -13,11 +13,11 @@ candidate:
   canonical_record: "canonical/career-record.yaml"
 
 target_opportunity:
-  company: "Meta"
-  role_title: "Applied AI Architect, Meta Enterprise Platform (London)"
-  industry: "Technology / Enterprise AI Platform"
-  interviewer: "Hiring Manager — Enterprise Platform, Applied AI Architecture"
-  source: "config/target-position/meta-ai-applied-architect.md"
+  company: "Alvarez & Marsal"
+  role_title: "Enterprise AI Architect"
+  industry: "Consulting Services"
+  interviewer: "Recruiter"
+  source: "config/target-position/alvarez-marsal-enterprise-ai-architect.md"
   target_type: "employment"  # Options: employment (default), upwork
 
 projections:

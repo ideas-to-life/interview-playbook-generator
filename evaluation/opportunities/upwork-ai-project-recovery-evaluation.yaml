@@ -1,0 +1,58 @@
+version: "6.0"
+generated_at: "2026-12-14T22:36:02Z"
+target_slug: "upwork-ai-project-recovery"
+evaluation_status: "baseline_established"
+market_feedback_available: false
+feedback_source: null
+
+prediction_evaluation:
+  predicted_archetype: "consulting_ai_leader"
+  predicted_candidate_archetype: "Enterprise Architect / Transformation & AI Advisor"
+  predicted_overall_fit: "Moderate"
+  predicted_archetype_fit: "Stretch Fit"
+  predicted_machine_recommendation: "POTENTIAL_FIT"
+  predicted_submission_readiness: "HUMAN_REVIEW_REQUIRED"
+  actual_outcome: "no_market_feedback_yet"
+  prediction_accuracy: "Pending"
+  confirmed_signals: []
+  missed_signals: []
+  note: >
+    No real-world client response, shortlist decision or interview feedback has been recorded for this
+    opportunity. This file establishes the prediction baseline so that future market feedback can be scored
+    against it without mutating canonical career knowledge.
+
+baseline_predictions:
+  - prediction: "Recovery track record will be challenged in screening."
+    basis: "gap-analysis gap-1; no named recovery engagement in canonical evidence."
+    falsifiable_by: "Client shortlists without raising recovery experience."
+  - prediction: "Construction domain absence is a credibility drag rather than a disqualifier."
+    basis: "gap-analysis gap-2; engagement is primarily a technical diagnosis."
+    falsifiable_by: "Client rejects on domain grounds before discussing method."
+  - prediction: "Platform ecosystem mismatch (ChatGPT, workspace-centric automation) will be raised."
+    basis: "gap-analysis gap-3; upwork-qualification req-10."
+    falsifiable_by: "Client treats orchestration discipline as sufficient."
+  - prediction: "Absence of quantified outcomes weakens the measurable-results requirement."
+    basis: "gap-analysis gap-5; upwork-qualification req-2."
+    falsifiable_by: "Client accepts qualitative comparables."
+  - prediction: "Fixed-price request is the highest commercial risk."
+    basis: "gap-analysis gap-6; upwork-qualification req-9."
+    falsifiable_by: "Client accepts a paid discovery before fixed pricing."
+
+external_validation_scores:
+  evidence_integrity: 100.0
+  brand_consistency: 100.0
+  projection_quality: 100.0
+  opportunity_fit: 55.0
+  archetype_fit: 62.0
+
+score_rationale:
+  evidence_integrity: "projection-validation-report.yaml status PASSED with 0 fatal defects, 0 sanitizations, and canonical-conflict-report.yaml reporting 0 conflicts."
+  brand_consistency: "brand-validation-report.yaml gate PASSED with no prohibited hype terms, full story traceability and passing career metadata integrity."
+  projection_quality: "All projection artefacts generated; word budgets respected (cover letter 397, executive brief 1163, proposal 390 body words); upwork validator PASS with 0 violations."
+  opportunity_fit: "Moderate overall fit: high capability alignment offset by absent recovery track record, absent construction domain, absent platform-ecosystem evidence and absent cost-modelling evidence."
+  archetype_fit: "Stretch Fit: strong capability fit against a diagonal consulting shift with notable domain and tooling gaps."
+
+next_evaluation_trigger:
+  - "Client reply, shortlist or rejection recorded in evaluation/opportunities/upwork-ai-project-recovery.yaml"
+  - "Interview feedback captured after a scoping call"
+  - "Engagement won or lost"

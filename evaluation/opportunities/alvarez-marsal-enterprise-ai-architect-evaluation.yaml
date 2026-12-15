@@ -1,0 +1,23 @@
+version: "6.0"
+generated_at: "2026-12-14T23:41:35Z"
+target_slug: "alvarez-marsal-enterprise-ai-architect"
+market_feedback_available: false
+prediction_evaluation:
+  predicted_archetype: "enterprise_ai_architect"
+  predicted_overall_fit: "Moderate-High"
+  predicted_selection_classification: "Good Fit"
+  actual_outcome: "pending_market_feedback"
+  prediction_accuracy: "Pending"
+  confirmed_signals: []
+  missed_signals: []
+  anticipated_risk_signals:
+    - "Named cloud and data platform tooling gap (AWS, Azure, Snowflake, Databricks)"
+    - "Classical Machine Learning and formal MLOps/LLMOps pipeline depth"
+    - "Internal corporate EA tenure vs. management consulting delivery pace and TCO/ROI case evidence"
+    - "Formal financial-grade Model Risk Controls vs. adjacent SR&D and GenAI guardrails"
+  external_validation_scores:
+    evidence_integrity: 100.0
+    brand_consistency: 98.5
+    projection_quality: 96.5
+    opportunity_fit: 78.0
+    archetype_fit: 82.0
