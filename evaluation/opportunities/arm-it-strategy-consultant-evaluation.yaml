@@ -1,0 +1,29 @@
+version: "6.0"
+generated_at: "2026-12-16T15:25:00+00:00"
+target_slug: arm-it-strategy-consultant
+feedback_available: false
+prediction_evaluation:
+  predicted_archetype: "ai_strategy_advisory_leader"
+  predicted_overall_fit: "Moderate-High"
+  predicted_archetype_fit: "Good Fit"
+  actual_outcome: "no_market_feedback_yet"
+  prediction_accuracy: "not_yet_assessable"
+  confirmed_signals: []
+  missed_signals: []
+  baseline_predictions_to_track:
+    - "Domain fit risk: no semiconductor / silicon estate experience"
+    - "ROI / TCO quantification and financial business outcomes evidence gap"
+    - "Formal workshop facilitation and citizen-development ownership not evidenced"
+    - "Strong direct fit on application portfolio rationalisation, SAP estate and enterprise integration"
+    - "Strong direct fit on enterprise AI adoption and governance"
+    - "Strong direct fit on reusable architecture methodology / playbook"
+external_validation_scores:
+  evidence_integrity: 100.0
+  brand_consistency: 96.0
+  projection_quality: 96.0
+  opportunity_fit: 78.0
+  archetype_fit: 82.0
+notes: >-
+  No market feedback file exists at evaluation/opportunities/arm-it-strategy-consultant.yaml yet.
+  This baseline captures platform predictions prior to recruiter/interview feedback so prediction
+  accuracy can be evaluated once feedback is recorded. Canonical career knowledge was not modified.
